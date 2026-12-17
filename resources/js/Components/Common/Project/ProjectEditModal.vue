@@ -13,7 +13,7 @@ import { useClientsQuery } from '@/utils/useClientsQuery';
 import ProjectColorSelector from '@/packages/ui/src/Project/ProjectColorSelector.vue';
 import { Button } from '@/packages/ui/src/Buttons';
 import { ChevronDown } from '@lucide/vue';
-import { UserCircleIcon } from '@heroicons/vue/20/solid';
+import { HashtagIcon, UserCircleIcon } from '@heroicons/vue/20/solid';
 import EstimatedTimeSection from '@/packages/ui/src/EstimatedTimeSection.vue';
 import { Field, FieldGroup, FieldLabel } from '@/packages/ui/src/field';
 import ProjectBillableRateModal from '@/packages/ui/src/Project/ProjectBillableRateModal.vue';
@@ -41,12 +41,21 @@ async function createClient(body: CreateClientBody) {
 
 const project = ref<CreateProjectBody>({
     name: props.originalProject.name,
+    number: props.originalProject.number ?? null,
     color: props.originalProject.color,
     client_id: props.originalProject.client_id,
     billable_rate: props.originalProject.billable_rate,
     is_billable: props.originalProject.is_billable,
     estimated_time: props.originalProject.estimated_time,
     is_public: props.originalProject.is_public,
+});
+
+// Empty input means "no number"
+const projectNumber = computed({
+    get: () => project.value.number ?? '',
+    set: (value: string) => {
+        project.value.number = value.trim() === '' ? null : value;
+    },
 });
 
 async function submit() {
@@ -108,6 +117,21 @@ async function submitBillableRate() {
                             @keydown.enter="submit()" />
                     </Field>
                 </FieldGroup>
+                <Field>
+                    <FieldLabel for="projectNumber" :icon="HashtagIcon">{{
+                        $t('Project number')
+                    }}</FieldLabel>
+                    <TextInput
+                        id="projectNumber"
+                        v-model="projectNumber"
+                        name="projectNumber"
+                        type="text"
+                        maxlength="64"
+                        :placeholder="$t('Optional, e.g. P-2026-001')"
+                        class="block w-full"
+                        autocomplete="off"
+                        @keydown.enter="submit()" />
+                </Field>
                 <Field>
                     <FieldLabel for="client" :icon="UserCircleIcon">{{ $t('Client') }}</FieldLabel>
                     <ClientDropdown v-model="project.client_id" :create-client :clients="clients">

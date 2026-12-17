@@ -74,6 +74,12 @@ class UserUpdateRequest extends BaseFormRequest
             'send_time_entry_still_running_email' => [
                 'boolean',
             ],
+            // null resets to the browser language
+            'locale' => [
+                'nullable',
+                'string',
+                Rule::in(array_keys(config('app.available_locales', []))),
+            ],
         ];
     }
 
@@ -102,6 +108,18 @@ class UserUpdateRequest extends BaseFormRequest
         return $this->has('send_time_entry_still_running_email')
             ? $this->boolean('send_time_entry_still_running_email')
             : null;
+    }
+
+    public function hasLocaleKey(): bool
+    {
+        return $this->has('locale');
+    }
+
+    public function getLocale(): ?string
+    {
+        $locale = $this->input('locale');
+
+        return is_string($locale) ? $locale : null;
     }
 
     public function hasPhotoKey(): bool

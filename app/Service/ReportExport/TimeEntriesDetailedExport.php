@@ -66,13 +66,13 @@ class TimeEntriesDetailedExport implements FromQuery, ShouldAutoSize, WithColumn
     {
         if ($this->exportFormat === ExportFormat::XLSX) {
             return [
-                'F' => 'yyyy-mm-dd hh:mm:ss',
                 'G' => 'yyyy-mm-dd hh:mm:ss',
-                'I' => NumberFormat::FORMAT_NUMBER_00,
+                'H' => 'yyyy-mm-dd hh:mm:ss',
+                'J' => NumberFormat::FORMAT_NUMBER_00,
             ];
         } elseif ($this->exportFormat === ExportFormat::ODS) {
             return [
-                'I' => NumberFormat::FORMAT_NUMBER_00,
+                'J' => NumberFormat::FORMAT_NUMBER_00,
             ];
         } else {
             throw new LogicException('Unsupported export format.');
@@ -100,6 +100,7 @@ class TimeEntriesDetailedExport implements FromQuery, ShouldAutoSize, WithColumn
             __('Description'),
             __('Task'),
             __('Project'),
+            __('Project number'),
             __('Client'),
             __('User'),
             __('Start'),
@@ -125,6 +126,7 @@ class TimeEntriesDetailedExport implements FromQuery, ShouldAutoSize, WithColumn
                 $model->description,
                 $model->task?->name,
                 $model->project?->name,
+                $model->project?->number,
                 $model->client?->name,
                 $model->user->name,
                 Date::dateTimeToExcel($model->start->timezone($this->timezone)),
@@ -140,6 +142,7 @@ class TimeEntriesDetailedExport implements FromQuery, ShouldAutoSize, WithColumn
                 $model->description,
                 $model->task?->name,
                 $model->project?->name,
+                $model->project?->number,
                 $model->client?->name,
                 $model->user->name,
                 $model->start->timezone($this->timezone)->format('Y-m-d H:i:s'),

@@ -22,6 +22,7 @@ use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
 /**
  * @property string $id
  * @property string $name
+ * @property string|null $number
  * @property string $color
  * @property string $organization_id
  * @property string $client_id
@@ -59,6 +60,7 @@ class Project extends Model implements AuditableContract
      */
     protected $casts = [
         'name' => 'string',
+        'number' => 'string',
         'color' => 'string',
         'archived_at' => 'datetime',
         'estimated_time' => 'integer',

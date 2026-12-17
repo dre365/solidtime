@@ -17,6 +17,7 @@ import type { UpdateUserBody, User, Weekday } from '@/packages/api/src';
 import { getApiValidationFieldErrors } from '@/utils/apiValidation';
 import TimezoneCombobox from '@/Components/Common/TimezoneCombobox.vue';
 import WeekStartSelect from '@/Components/Common/WeekStartSelect.vue';
+import LanguageSelect from '@/Components/Common/LanguageSelect.vue';
 
 const { user } = useUserQuery();
 const updateUser = useUpdateUserMutation();
@@ -27,6 +28,7 @@ const name = ref('');
 const email = ref('');
 const timezone = ref('');
 const weekStart = ref<Weekday | ''>('');
+const language = ref('auto');
 
 const photoBase64 = ref<string | null>(null);
 const photoPreview = ref<string | null>(null);
@@ -41,6 +43,7 @@ function seedForm(u: User) {
     email.value = u.email;
     timezone.value = u.timezone;
     weekStart.value = u.week_start;
+    language.value = u.locale ?? 'auto';
 }
 
 watch(
@@ -79,6 +82,8 @@ function buildPayload(): UpdateUserBody {
     if (weekStart.value !== user.value.week_start) {
         body.week_start = weekStart.value as UpdateUserBody['week_start'];
     }
+    const locale = language.value === 'auto' ? null : language.value;
+    if (locale !== (user.value.locale ?? null)) body.locale = locale;
     if (photoBase64.value !== null) body.photo = photoBase64.value;
     return body;
 }
@@ -116,6 +121,11 @@ async function save() {
     }
     try {
         const updated = await updateUser.mutateAsync({ userId: user.value.id, body });
+        if ('locale' in body) {
+            // The language is applied when the page loads
+            window.location.reload();
+            return;
+        }
         seedForm(updated);
         clearPhotoInput();
         flashSaved();
@@ -308,6 +318,13 @@ onBeforeUnmount(() => {
                 <FieldLabel for="week_start">{{ $t('Start of the week') }}</FieldLabel>
                 <WeekStartSelect id="week_start" v-model="weekStart" :disabled="!isUserLoaded" />
                 <FieldError v-if="fieldErrors.week_start">{{ fieldErrors.week_start }}</FieldError>
+            </Field>
+
+            <!-- Language -->
+            <Field class="col-span-6 sm:col-span-4">
+                <FieldLabel for="locale">{{ $t('Language') }}</FieldLabel>
+                <LanguageSelect id="locale" v-model="language" :disabled="!isUserLoaded" />
+                <FieldError v-if="fieldErrors.locale">{{ fieldErrors.locale }}</FieldError>
             </Field>
         </template>
 

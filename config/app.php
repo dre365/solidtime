@@ -150,6 +150,23 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Available Locales
+    |--------------------------------------------------------------------------
+    |
+    | The languages users can pick in their profile. Each key needs a
+    | lang/<key>.json file. Users without a choice get the best match for
+    | their browser language (Accept-Language), otherwise the app locale.
+    |
+    */
+
+    'available_locales' => [
+        'en' => 'English',
+        'de' => 'Deutsch',
+        'pt_BR' => 'Português (Brasil)',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Faker Locale
     |--------------------------------------------------------------------------
     |

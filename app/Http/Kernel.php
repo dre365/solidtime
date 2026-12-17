@@ -15,6 +15,7 @@ use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\PreventRequestForgery;
 use App\Http\Middleware\PreventRequestsDuringMaintenance;
 use App\Http\Middleware\RedirectIfAuthenticated;
+use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\ShareInertiaData;
 use App\Http\Middleware\TrimStrings;
 use App\Http\Middleware\TrustHosts;
@@ -70,6 +71,7 @@ class Kernel extends HttpKernel
             StartSession::class,
             AuthenticateSession::class,
             ShareErrorsFromSession::class,
+            SetLocale::class,
             PreventRequestForgery::class,
             SubstituteBindings::class,
             HandleInertiaRequests::class,
@@ -80,6 +82,7 @@ class Kernel extends HttpKernel
 
         'api' => [
             ThrottleRequests::class.':api',
+            SetLocale::class,
             SubstituteBindings::class,
             ForceJsonResponse::class,
         ],

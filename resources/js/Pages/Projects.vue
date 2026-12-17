@@ -27,6 +27,7 @@ import ProjectVisibilityFilterBadge from '@/Components/Common/Project/ProjectVis
 import ProjectClientFilterBadge from '@/Components/Common/Project/ProjectClientFilterBadge.vue';
 import { NO_CLIENT_ID } from '@/Components/Common/Project/constants';
 import type { SortColumn, SortDirection } from '@/Components/Common/Project/ProjectTable.vue';
+import { projectMatchesSearch } from '@/packages/ui/src/utils/project';
 
 // Fetch data using TanStack Query
 const { projects, isLoading: projectsLoading } = useProjectsQuery();
@@ -72,8 +73,8 @@ const filteredProjects = computed(() => {
     const searchTerm = search.value.trim().toLowerCase();
 
     return projects.value.filter((project) => {
-        // Name search
-        if (searchTerm && !project.name.toLowerCase().includes(searchTerm)) {
+        // Name or number search
+        if (searchTerm && !projectMatchesSearch(project, searchTerm)) {
             return false;
         }
 

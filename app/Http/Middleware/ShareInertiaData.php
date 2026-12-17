@@ -25,6 +25,7 @@ class ShareInertiaData
         /** @var PermissionStore $permissions */
         $permissions = app(PermissionStore::class);
         Inertia::share([
+            'available_locales' => config('app.available_locales', []),
             'auth' => [
                 'permissions' => $request->user() !== null && $request->user()->currentOrganization !== null ? $permissions->getPermissions($request->user()->currentOrganization) : [],
                 'user' => function () use ($request): array {
@@ -46,6 +47,7 @@ class ShareInertiaData
                         'profile_photo_path' => $user->profile_photo_path,
                         'timezone' => $user->timezone,
                         'week_start' => $user->week_start,
+                        'locale' => $user->locale,
                         'profile_photo_url' => $user->profile_photo_url,
                         'two_factor_enabled' => Features::enabled(Features::twoFactorAuthentication())
                             && ! is_null($user->two_factor_secret),

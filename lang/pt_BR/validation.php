@@ -298,6 +298,7 @@ return [
     'organization' => 'O :attribute não existe.',
     'task_belongs_to_project' => 'O :attribute não faz parte do projeto informado.',
     'project_name_already_exists' => 'Já existe na organização um projeto com o mesmo nome e cliente.',
+    'project_number_already_exists' => 'Já existe na organização um projeto com o mesmo número.',
     'overlapping_time_entry' => 'Não são permitidos apontamentos sobrepostos.',
     'tag_name_already_exists' => 'Já existe na organização uma tag com o mesmo nome.',
     'client_name_already_exists' => 'Já existe na organização um cliente com o mesmo nome.',

@@ -171,7 +171,7 @@
                             <span style="font-weight: 600;">{{ __('Task:') }}</span> {{ $timeEntry->task?->name ?? '-' }} <br>
                         @endif
                         @if($timeEntry->project?->name)
-                            <span style="font-weight: 600;">{{ __('Project:') }}</span> {{ $timeEntry->project?->name }} <br>
+                            <span style="font-weight: 600;">{{ __('Project:') }}</span> @if($timeEntry->project?->number){{ $timeEntry->project->number }} – @endif{{ $timeEntry->project?->name }} <br>
                         @endif
                         @if($timeEntry->client?->name)
                             <span style="font-weight: 600;">

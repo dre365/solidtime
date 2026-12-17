@@ -421,6 +421,7 @@ const ProjectResource = z
     .object({
         id: z.string(),
         name: z.string(),
+        number: z.union([z.string(), z.null()]),
         color: z.string(),
         client_id: z.union([z.string(), z.null()]),
         is_archived: z.boolean(),
@@ -434,6 +435,7 @@ const ProjectResource = z
 const ProjectStoreRequest = z
     .object({
         name: z.string().min(1).max(255),
+        number: z.union([z.string(), z.null()]).optional(),
         color: z.string().max(255),
         is_billable: z.boolean(),
         billable_rate: z.union([z.number(), z.null()]).optional(),
@@ -445,6 +447,7 @@ const ProjectStoreRequest = z
 const ProjectUpdateRequest = z
     .object({
         name: z.string().max(255),
+        number: z.union([z.string(), z.null()]).optional(),
         color: z.string().max(255),
         is_billable: z.boolean(),
         is_archived: z.boolean().optional(),
@@ -855,6 +858,7 @@ const UserResource = z
         profile_photo_url: z.string(),
         timezone: z.string(),
         week_start: Weekday,
+        locale: z.union([z.string(), z.null()]),
         send_time_entry_still_running_email: z.boolean(),
         confirms_with_password: z.boolean(),
         can_change_email: z.boolean(),
@@ -868,6 +872,7 @@ const UserUpdateRequest = z
         timezone: z.string(),
         week_start: Weekday,
         send_time_entry_still_running_email: z.boolean(),
+        locale: z.union([z.string(), z.null()]),
     })
     .partial()
     .passthrough();

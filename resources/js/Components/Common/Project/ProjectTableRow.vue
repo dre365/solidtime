@@ -113,6 +113,16 @@ const { locked: billableRatesLocked } = useBillableRatesLock();
                 </div>
                 <div
                     class="whitespace-nowrap min-w-0 px-3 py-4 flex items-center text-sm text-text-primary">
+                    <div
+                        v-if="project.number"
+                        class="overflow-ellipsis overflow-hidden tabular-nums"
+                        :title="project.number">
+                        {{ project.number }}
+                    </div>
+                    <div v-else class="text-text-tertiary">--</div>
+                </div>
+                <div
+                    class="whitespace-nowrap min-w-0 px-3 py-4 flex items-center text-sm text-text-primary">
                     <div v-if="project.client_id" class="overflow-ellipsis overflow-hidden">
                         {{ client?.name }}
                     </div>

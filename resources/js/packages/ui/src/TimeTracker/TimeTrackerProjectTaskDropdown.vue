@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { projectLabel, projectMatchesSearch } from '@/packages/ui/src/utils/project';
 import { ChevronRightIcon, ChevronDownIcon } from '@heroicons/vue/16/solid';
 import Dropdown from '@/packages/ui/src/Input/Dropdown.vue';
 import { computed, nextTick, ref, watch } from 'vue';
@@ -216,6 +217,7 @@ function updateFilteredResults() {
                 {
                     id: NO_PROJECT_ID,
                     name: trans('No Project'),
+                    number: null,
                     color: 'var(--theme-color-icon-default)',
                     value: NO_PROJECT_ID,
                     client_id: null,
@@ -236,7 +238,7 @@ function updateFilteredResults() {
     const groupIndexByKey = new Map<string, number>();
 
     for (const filterProject of props.projects) {
-        const projectNameIncludesSearchTerm = filterProject.name.toLowerCase().includes(searchTerm);
+        const projectNameIncludesSearchTerm = projectMatchesSearch(filterProject, searchTerm);
 
         const clientName = filterProject.client_id
             ? clientsById.value.get(filterProject.client_id)?.name
@@ -634,7 +636,7 @@ const showCreateProject = ref(false);
                                     <ProjectDropdownItem
                                         class="hover:!bg-transparent"
                                         :selected="isProjectSelected(row.project)"
-                                        :name="row.project.name"
+                                        :name="projectLabel(row.project)"
                                         :color="row.project.color"
                                         @mouseenter="setHighlightItemId(row.project.id)">
                                         <template #actions>

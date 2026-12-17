@@ -35,6 +35,7 @@ class ProjectFactory extends Factory
             'client_id' => null,
             'organization_id' => Organization::factory(),
             'estimated_time' => null,
+            'number' => null,
         ];
     }
 

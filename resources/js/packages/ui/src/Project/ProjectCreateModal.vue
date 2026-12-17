@@ -12,7 +12,7 @@ import ClientDropdown from '@/packages/ui/src/Client/ClientDropdown.vue';
 import ProjectColorSelector from '@/packages/ui/src/Project/ProjectColorSelector.vue';
 import { Button } from '@/packages/ui/src/Buttons';
 import { ChevronDown } from '@lucide/vue';
-import { UserCircleIcon } from '@heroicons/vue/20/solid';
+import { HashtagIcon, UserCircleIcon } from '@heroicons/vue/20/solid';
 import EstimatedTimeSection from '@/packages/ui/src/EstimatedTimeSection.vue';
 import { Field, FieldGroup, FieldLabel } from '../field';
 import ProjectEditBillableSection from '@/packages/ui/src/Project/ProjectEditBillableSection.vue';
@@ -38,6 +38,7 @@ const activeClients = computed(() => {
 
 const project = ref<CreateProjectBody>({
     name: props.initialProjectName ?? '',
+    number: null,
     color: getRandomColor(),
     client_id: null,
     billable_rate: null,
@@ -46,11 +47,20 @@ const project = ref<CreateProjectBody>({
     is_public: false,
 });
 
+// Empty input means "no number"
+const projectNumber = computed({
+    get: () => project.value.number ?? '',
+    set: (value: string) => {
+        project.value.number = value.trim() === '' ? null : value;
+    },
+});
+
 async function submit() {
     await props.createProject(project.value);
     show.value = false;
     project.value = {
         name: '',
+        number: null,
         color: getRandomColor(),
         client_id: null,
         billable_rate: null,
@@ -102,6 +112,21 @@ const currentClientName = computed(() => {
                             @keydown.enter="submit()" />
                     </Field>
                 </FieldGroup>
+                <Field>
+                    <FieldLabel for="projectNumber" :icon="HashtagIcon">{{
+                        $t('Project number')
+                    }}</FieldLabel>
+                    <TextInput
+                        id="projectNumber"
+                        v-model="projectNumber"
+                        name="projectNumber"
+                        type="text"
+                        maxlength="64"
+                        :placeholder="$t('Optional, e.g. P-2026-001')"
+                        class="block w-full"
+                        autocomplete="off"
+                        @keydown.enter="submit()" />
+                </Field>
                 <Field>
                     <FieldLabel for="client" :icon="UserCircleIcon">{{ $t('Client') }}</FieldLabel>
                     <ClientDropdown

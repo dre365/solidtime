@@ -36,6 +36,9 @@ function handleSort(column: SortColumn) {
             @sort="handleSort">
             {{ $t('Name') }}
         </SortableTableHeaderCell>
+        <SortableTableHeaderCell column="number" v-bind="sortState" @sort="handleSort">
+            {{ $t('No.') }}
+        </SortableTableHeaderCell>
         <SortableTableHeaderCell column="client_name" v-bind="sortState" @sort="handleSort">
             {{ $t('Client') }}
         </SortableTableHeaderCell>

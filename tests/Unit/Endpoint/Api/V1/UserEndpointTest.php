@@ -228,6 +228,50 @@ class UserEndpointTest extends ApiEndpointTestAbstract
         $this->assertSame(Weekday::Monday, $user->week_start);
     }
 
+    public function test_update_sets_and_resets_the_locale_of_the_user(): void
+    {
+        // Arrange
+        $data = $this->createUserWithPermission();
+        Passport::actingAs($data->user);
+
+        // Act
+        $response = $this->putJson(route('api.v1.users.update', $data->user->getKey()), [
+            'locale' => 'de',
+        ]);
+
+        // Assert
+        $response->assertSuccessful();
+        $response->assertJsonPath('data.locale', 'de');
+        $this->assertSame('de', $data->user->fresh()->locale);
+
+        // Act
+        $response = $this->putJson(route('api.v1.users.update', $data->user->getKey()), [
+            'locale' => null,
+        ]);
+
+        // Assert
+        $response->assertSuccessful();
+        $response->assertJsonPath('data.locale', null);
+        $this->assertNull($data->user->fresh()->locale);
+    }
+
+    public function test_update_fails_if_the_locale_is_not_available(): void
+    {
+        // Arrange
+        $data = $this->createUserWithPermission();
+        Passport::actingAs($data->user);
+
+        // Act
+        $response = $this->putJson(route('api.v1.users.update', $data->user->getKey()), [
+            'locale' => 'xx',
+        ]);
+
+        // Assert
+        $response->assertUnprocessable();
+        $response->assertJsonValidationErrors('locale');
+        $this->assertNull($data->user->fresh()->locale);
+    }
+
     public function test_update_email_stores_pending_email_and_sends_verification_email(): void
     {
         // Arrange

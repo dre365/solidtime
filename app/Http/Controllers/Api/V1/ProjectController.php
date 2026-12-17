@@ -99,6 +99,7 @@ class ProjectController extends Controller
         $canUseBillableRates = $this->canUseBillableRates($organization);
         $project = new Project;
         $project->name = $request->input('name');
+        $project->number = $request->getNumber();
         $project->color = $request->input('color');
         $project->is_billable = $canUseBillableRates && $request->boolean('is_billable');
         $project->billable_rate = $canUseBillableRates ? $request->getBillableRate() : null;
@@ -125,6 +126,9 @@ class ProjectController extends Controller
         $this->checkPermission($organization, 'projects:update', $project);
         $canUseBillableRates = $this->canUseBillableRates($organization);
         $project->name = $request->input('name');
+        if ($request->has('number')) {
+            $project->number = $request->getNumber();
+        }
         $project->color = $request->input('color');
         // Organizations that can not use billable rates can keep or remove the billable flag, but not set it
         if ($canUseBillableRates || ! $request->boolean('is_billable')) {

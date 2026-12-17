@@ -16,6 +16,7 @@ use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
@@ -51,6 +52,7 @@ use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
  * @property string $timezone
  * @property bool $is_placeholder
  * @property Weekday $week_start
+ * @property string|null $locale
  * @property bool $send_time_entry_still_running_email
  * @property string|null $profile_photo_path
  * @property-read Organization|null $currentOrganization
@@ -70,7 +72,7 @@ use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
  * @method Builder<User> belongsToOrganization(Organization $organization)
  * @method Builder<User> active()
  */
-class User extends Authenticatable implements AuditableContract, FilamentUser, MustVerifyEmail, OAuthenticatable
+class User extends Authenticatable implements AuditableContract, FilamentUser, HasLocalePreference, MustVerifyEmail, OAuthenticatable
 {
     use CustomAuditable;
     use HasApiTokens;
@@ -213,6 +215,14 @@ class User extends Authenticatable implements AuditableContract, FilamentUser, M
     public function hasLocalPassword(): bool
     {
         return is_string($this->password) && $this->password !== '';
+    }
+
+    /**
+     * The language for notifications and mails sent to this user (null: app locale).
+     */
+    public function preferredLocale(): ?string
+    {
+        return $this->locale;
     }
 
     public function canAccessPanel(Panel $panel): bool

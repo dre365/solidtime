@@ -20,6 +20,15 @@ use Korridor\LaravelModelValidationRules\Rules\UniqueEloquent;
  */
 class ProjectStoreRequest extends BaseFormRequest
 {
+    protected function prepareForValidation(): void
+    {
+        // Surrounding whitespace is not part of the number, an empty number means "no number"
+        if (is_string($this->input('number'))) {
+            $number = trim((string) $this->input('number'));
+            $this->merge(['number' => $number === '' ? null : $number]);
+        }
+    }
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -44,6 +53,16 @@ class ProjectStoreRequest extends BaseFormRequest
                     return $builder->whereBelongsTo($this->organization, 'organization')
                         ->where('client_id', $clientId);
                 })->withCustomTranslation('validation.project_name_already_exists'),
+            ],
+            // Optional project number (e.g. from an ERP or order system), unique per organization
+            'number' => [
+                'nullable',
+                'string',
+                'max:64',
+                UniqueEloquent::make(Project::class, 'number', function (Builder $builder): Builder {
+                    /** @var Builder<Project> $builder */
+                    return $builder->whereBelongsTo($this->organization, 'organization');
+                })->withCustomTranslation('validation.project_number_already_exists'),
             ],
             'color' => [
                 'required',
@@ -102,5 +121,16 @@ class ProjectStoreRequest extends BaseFormRequest
         $input = $this->input('estimated_time');
 
         return $input !== null && $input !== 0 ? (int) $this->input('estimated_time') : null;
+    }
+
+    public function getNumber(): ?string
+    {
+        $number = $this->input('number');
+        if (! is_string($number)) {
+            return null;
+        }
+        $number = trim($number);
+
+        return $number === '' ? null : $number;
     }
 }
