@@ -34,7 +34,7 @@ class ProjectResource extends BaseResource
             'id' => $this->resource->id,
             /** Name of project */
             'name' => $this->resource->name,
-            /** @var string|null $number Project number (e.g. from an ERP or order system), unique per organization */
+            /** Project number (e.g. from an ERP or order system), unique per organization */
             'number' => $this->resource->number,
             /** Color of project */
             'color' => $this->resource->color,
