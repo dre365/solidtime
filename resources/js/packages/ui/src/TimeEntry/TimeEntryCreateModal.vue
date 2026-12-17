@@ -164,7 +164,7 @@ const billableProxy = computed({
     <DialogModal closeable :show="show" @close="show = false" @submit="submit">
         <template #title>
             <div class="flex space-x-2">
-                <span> Create manual time entry </span>
+                <span> {{ $t('Create manual time entry') }} </span>
             </div>
         </template>
 
@@ -175,8 +175,8 @@ const billableProxy = computed({
                         id="description"
                         ref="description"
                         v-model="timeEntry.description"
-                        aria-label="Description"
-                        placeholder="What did you work on?"
+                        :aria-label="$t('Description')"
+                        :placeholder="$t('What did you work on?')"
                         type="text"
                         class="mt-1 block w-full"
                         @keydown.enter="submit" />
@@ -224,10 +224,10 @@ const billableProxy = computed({
                             </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="true" :disabled="billableRatesLocked"
-                                >Billable</SelectItem
-                            >
-                            <SelectItem value="false">Non Billable</SelectItem>
+                            <SelectItem value="true" :disabled="billableRatesLocked">{{
+                                $t('Billable')
+                            }}</SelectItem>
+                            <SelectItem value="false">{{ $t('Non Billable') }}</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>
@@ -239,14 +239,16 @@ const billableProxy = computed({
                 class="pt-4"></TimeRangeFields>
         </template>
         <template #footer>
-            <SecondaryButton tabindex="2" @click="show = false"> Cancel</SecondaryButton>
+            <SecondaryButton tabindex="2" @click="show = false">
+                {{ $t('Cancel') }}</SecondaryButton
+            >
             <PrimaryButton
                 tabindex="2"
                 class="ms-3"
                 :class="{ 'opacity-25': saving }"
                 :disabled="saving"
                 @click="submit">
-                Create Time Entry
+                {{ $t('Create Time Entry') }}
             </PrimaryButton>
         </template>
     </DialogModal>

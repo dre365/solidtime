@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { trans } from 'laravel-vue-i18n';
 // "Export projects" dialog of Harvest with the active projects and CSV selected
-const selection = ['Active', 'Budgeted', 'Archived'];
+const selection = ['Active', trans('Budgeted'), trans('Archived')];
 const formats = ['CSV', 'Excel'];
 
 const optionClass = (selected: boolean) => [
@@ -14,16 +15,20 @@ const optionClass = (selected: boolean) => [
 <template>
     <div
         role="img"
-        aria-label="Export projects dialog in Harvest with the active projects and the CSV format selected"
+        :aria-label="
+            $t(
+                'Export projects dialog in Harvest with the active projects and the CSV format selected'
+            )
+        "
         class="w-full max-w-md select-none overflow-hidden rounded-lg border border-card-border bg-card-background">
         <div
             class="border-b border-card-border bg-card-background-active py-1.5 text-center text-xs font-medium text-text-primary">
-            Export projects
+            {{ $t('Export projects') }}
         </div>
         <div class="space-y-2.5 px-4 py-3">
             <div class="space-y-1">
                 <div class="text-[11px] font-medium text-text-primary">
-                    Which projects would you like to export?
+                    {{ $t('Which projects would you like to export?') }}
                 </div>
                 <div class="flex gap-1.5">
                     <span
@@ -35,7 +40,9 @@ const optionClass = (selected: boolean) => [
                 </div>
             </div>
             <div class="space-y-1">
-                <div class="text-[11px] font-medium text-text-primary">Choose a format:</div>
+                <div class="text-[11px] font-medium text-text-primary">
+                    {{ $t('Choose a format:') }}
+                </div>
                 <div class="flex gap-1.5">
                     <span v-for="item in formats" :key="item" :class="optionClass(item === 'CSV')">
                         {{ item }}
@@ -45,11 +52,11 @@ const optionClass = (selected: boolean) => [
             <div class="flex gap-1.5">
                 <span
                     class="flex h-6 items-center whitespace-nowrap rounded-md bg-[#188433] px-2.5 text-[11px] font-medium text-white">
-                    Export projects
+                    {{ $t('Export projects') }}
                 </span>
                 <span
                     class="flex h-6 items-center whitespace-nowrap rounded-md border border-card-border px-2.5 text-[11px] text-text-primary">
-                    Cancel
+                    {{ $t('Cancel') }}
                 </span>
             </div>
         </div>

@@ -24,7 +24,7 @@ const updateReportMutation = useMutation({
     mutationFn: async (report: UpdateReportBody) => {
         const organizationId = getCurrentOrganizationId();
         if (organizationId === null) {
-            throw new Error('No current organization id - update report');
+            throw new Error(trans('No current organization id - update report'));
         }
         return await api.updateReport(report, {
             params: {

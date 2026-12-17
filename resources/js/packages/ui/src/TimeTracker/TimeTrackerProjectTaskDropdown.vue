@@ -69,7 +69,7 @@ const props = withDefaults(
         size?: 'default' | 'xs' | 'sm' | 'lg' | 'icon';
     }>(),
     {
-        emptyPlaceholder: 'No Project',
+        emptyPlaceholder: trans('No Project'),
         noProjectValue: NO_PROJECT_ID,
         variant: 'ghost',
         align: 'center',

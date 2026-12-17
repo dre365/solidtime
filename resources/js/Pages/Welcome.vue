@@ -128,7 +128,7 @@ const user = computed(() => page?.props?.auth?.user);
                             </div>
 
                             <h2 class="mt-6 text-xl font-semibold text-gray-900 dark:text-white">
-                                Laracasts
+                                {{ $t('Laracasts') }}
                             </h2>
 
                             <p
@@ -174,7 +174,7 @@ const user = computed(() => page?.props?.auth?.user);
                             </div>
 
                             <h2 class="mt-6 text-xl font-semibold text-gray-900 dark:text-white">
-                                Laravel News
+                                {{ $t('Laravel News') }}
                             </h2>
 
                             <p
@@ -232,22 +232,22 @@ const user = computed(() => page?.props?.auth?.user);
                                 <a
                                     href="https://forge.laravel.com"
                                     class="underline hover:text-gray-700 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500"
-                                    >Forge</a
+                                    >{{ $t('Forge') }}</a
                                 >,
                                 <a
                                     href="https://vapor.laravel.com"
                                     class="underline hover:text-gray-700 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500"
-                                    >Vapor</a
+                                    >{{ $t('Vapor') }}</a
                                 >,
                                 <a
                                     href="https://nova.laravel.com"
                                     class="underline hover:text-gray-700 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500"
-                                    >Nova</a
+                                    >{{ $t('Nova') }}</a
                                 >{{ $t(', and') }}
                                 <a
                                     href="https://envoyer.io"
                                     class="underline hover:text-gray-700 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500"
-                                    >Envoyer</a
+                                    >{{ $t('Envoyer') }}</a
                                 >
                                 {{
                                     $t(
@@ -257,32 +257,32 @@ const user = computed(() => page?.props?.auth?.user);
                                 <a
                                     href="https://laravel.com/docs/billing"
                                     class="underline hover:text-gray-700 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500"
-                                    >Cashier</a
+                                    >{{ $t('Cashier') }}</a
                                 >,
                                 <a
                                     href="https://laravel.com/docs/dusk"
                                     class="underline hover:text-gray-700 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500"
-                                    >Dusk</a
+                                    >{{ $t('Dusk') }}</a
                                 >,
                                 <a
                                     href="https://laravel.com/docs/broadcasting"
                                     class="underline hover:text-gray-700 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500"
-                                    >Echo</a
+                                    >{{ $t('Echo') }}</a
                                 >,
                                 <a
                                     href="https://laravel.com/docs/horizon"
                                     class="underline hover:text-gray-700 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500"
-                                    >Horizon</a
+                                    >{{ $t('Horizon') }}</a
                                 >,
                                 <a
                                     href="https://laravel.com/docs/sanctum"
                                     class="underline hover:text-gray-700 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500"
-                                    >Sanctum</a
+                                    >{{ $t('Sanctum') }}</a
                                 >,
                                 <a
                                     href="https://laravel.com/docs/telescope"
                                     class="underline hover:text-gray-700 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500"
-                                    >Telescope</a
+                                    >{{ $t('Telescope') }}</a
                                 >{{ $t(', and more.') }}
                             </p>
                         </div>
@@ -314,7 +314,7 @@ const user = computed(() => page?.props?.auth?.user);
 
                 <div
                     class="ms-4 text-center text-sm text-gray-500 dark:text-gray-400 sm:text-end sm:ms-0">
-                    Laravel v{{ laravelVersion }} (PHP v{{ phpVersion }})
+                    {{ $t('Laravel v') }}{{ laravelVersion }} {{ $t('(PHP v') }}{{ phpVersion }})
                 </div>
             </div>
         </div>

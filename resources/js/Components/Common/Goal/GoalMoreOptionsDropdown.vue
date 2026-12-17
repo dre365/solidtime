@@ -48,7 +48,7 @@ const props = defineProps<{
                 class="flex items-center space-x-3 cursor-pointer"
                 @click="emit('edit')">
                 <PencilSquareIcon class="w-5 text-icon-active" />
-                <span>Edit</span>
+                <span>{{ $t('Edit') }}</span>
             </DropdownMenuItem>
             <DropdownMenuItem
                 v-if="props.canEdit"
@@ -68,7 +68,7 @@ const props = defineProps<{
                 class="flex items-center space-x-3 cursor-pointer text-destructive focus:text-destructive"
                 @click="emit('delete')">
                 <TrashIcon class="w-5" />
-                <span>Delete</span>
+                <span>{{ $t('Delete') }}</span>
             </DropdownMenuItem>
         </DropdownMenuContent>
     </DropdownMenu>

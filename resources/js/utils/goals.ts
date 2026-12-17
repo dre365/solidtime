@@ -1,3 +1,4 @@
+import { trans } from 'laravel-vue-i18n';
 import type { Goal, GoalComparison, GoalPeriod, GoalStatus } from '@/packages/api/src';
 import { canDeleteOrganizationGoals, canUpdateOrganizationGoals } from '@/utils/permissions';
 import { getCurrentMembershipId } from '@/utils/useUser';
@@ -38,7 +39,7 @@ export function canManageGoal(goal: Goal): boolean {
 }
 
 export function goalTypeLabel(goal: Goal): string {
-    return goal.type === 'personal' ? 'Personal goal' : 'Organization goal';
+    return goal.type === 'personal' ? trans('Personal goal') : trans('Organization goal');
 }
 
 export function goalComparisonLabel(comparison: GoalComparison): string {
@@ -48,13 +49,13 @@ export function goalComparisonLabel(comparison: GoalComparison): string {
 export function goalStatusLabel(status: GoalStatus): string {
     switch (status) {
         case 'in_progress':
-            return 'In progress';
+            return trans('In progress');
         case 'achieved':
-            return 'Achieved';
+            return trans('Achieved');
         case 'on_track':
-            return 'On track';
+            return trans('On track');
         case 'exceeded':
-            return 'Exceeded';
+            return trans('Exceeded');
     }
 }
 

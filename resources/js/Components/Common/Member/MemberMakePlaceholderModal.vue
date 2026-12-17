@@ -23,7 +23,7 @@ const turnToPlaceholderMutation = useMutation({
     mutationFn: async () => {
         const organizationId = getCurrentOrganizationId();
         if (organizationId === null) {
-            throw new Error('No current organization id - create report');
+            throw new Error(trans('No current organization id - create report'));
         }
         return await api.makePlaceholder(undefined, {
             params: {

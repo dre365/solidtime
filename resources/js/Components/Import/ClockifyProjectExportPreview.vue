@@ -1,28 +1,31 @@
 <script setup lang="ts">
+import { trans } from 'laravel-vue-i18n';
 // Columns of the "Project export settings" in Clockify, in the order of the two columns there
 const columns = [
     'Name',
-    'Client',
+    trans('Client'),
     'Status',
-    'Visibility',
-    'Tasks',
-    'Tracked (h)',
-    'Estimated (h)',
-    'Remaining (h)',
-    'Overage (h)',
-    'Progress (%)',
-    'Project members',
-    'Project manager',
-    'Note',
+    trans('Visibility'),
+    trans('Tasks'),
+    trans('Tracked (h)'),
+    trans('Estimated (h)'),
+    trans('Remaining (h)'),
+    trans('Overage (h)'),
+    trans('Progress (%)'),
+    trans('Project members'),
+    trans('Project manager'),
+    trans('Note'),
 ];
 </script>
 
 <template>
     <div
         role="img"
-        aria-label="Project export settings in Clockify with all columns selected"
+        :aria-label="$t('Project export settings in Clockify with all columns selected')"
         class="w-full max-w-md rounded-lg border border-card-border bg-card-background px-4 py-3 select-none">
-        <div class="text-xs font-semibold text-text-primary">Project export settings</div>
+        <div class="text-xs font-semibold text-text-primary">
+            {{ $t('Project export settings') }}
+        </div>
         <div class="my-2 border-t border-card-border"></div>
         <div class="flex items-center gap-1.5 text-xs text-text-primary">
             <span
@@ -36,7 +39,7 @@ const columns = [
                         stroke-linejoin="round" />
                 </svg>
             </span>
-            Select all
+            {{ $t('Select all') }}
         </div>
         <div class="mt-1.5 grid grid-flow-col grid-rows-7 gap-x-4 gap-y-1">
             <div
@@ -60,7 +63,7 @@ const columns = [
         <div class="mt-3 flex justify-end">
             <div
                 class="flex h-7 items-center rounded-sm bg-[#03A9F4] px-4 text-xs font-medium uppercase text-white">
-                Save
+                {{ $t('Save') }}
             </div>
         </div>
     </div>

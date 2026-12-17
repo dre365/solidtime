@@ -106,7 +106,7 @@ export const useCurrentTimeEntryStore = defineStore('currentTimeEntry', () => {
             }
         } else {
             throw new Error(
-                'Failed to fetch current time entry because organization ID is missing.'
+                trans('Failed to fetch current time entry because organization ID is missing.')
             );
         }
     }
@@ -141,7 +141,7 @@ export const useCurrentTimeEntryStore = defineStore('currentTimeEntry', () => {
             }
         } else {
             throw new Error(
-                'Failed to fetch current time entry because organization ID is missing.'
+                trans('Failed to fetch current time entry because organization ID is missing.')
             );
         }
     }
@@ -170,7 +170,9 @@ export const useCurrentTimeEntryStore = defineStore('currentTimeEntry', () => {
             );
             $reset();
         } else {
-            throw new Error('Failed to stop current timer because organization ID is missing.');
+            throw new Error(
+                trans('Failed to stop current timer because organization ID is missing.')
+            );
         }
     }
 
@@ -178,7 +180,7 @@ export const useCurrentTimeEntryStore = defineStore('currentTimeEntry', () => {
         const organization = getCurrentOrganizationId();
         const membership = getCurrentMembershipId();
         if (!organization || !membership) {
-            throw new Error('Failed to start break because organization ID is missing.');
+            throw new Error(trans('Failed to start break because organization ID is missing.'));
         }
         // One timestamp for both the work end and the break start, so the entries touch exactly
         const switchTime = dayjs().utc().format();
@@ -265,7 +267,7 @@ export const useCurrentTimeEntryStore = defineStore('currentTimeEntry', () => {
             queryClient.invalidateQueries({ queryKey: ['goals'] });
         } else {
             throw new Error(
-                'Failed to fetch current time entry because organization ID is missing.'
+                trans('Failed to fetch current time entry because organization ID is missing.')
             );
         }
     }

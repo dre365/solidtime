@@ -25,23 +25,29 @@ const daysLeftLabel = computed(() => {
 
 <template>
     <ActionSection>
-        <template #title>Trial</template>
+        <template #title>{{ $t('Trial') }}</template>
 
-        <template #description>Your organization is trying out solidtime Professional.</template>
+        <template #description>{{
+            $t('Your organization is trying out solidtime Professional.')
+        }}</template>
 
         <template #content>
             <div class="max-w-xl text-sm text-text-secondary">
-                Your trial ends in
+                {{ $t('Your trial ends in') }}
                 <span class="font-medium text-text-primary">{{ daysLeftLabel }}</span>
-                <template v-if="trialUntil"> ({{ trialUntil }})</template>. If you don't need the
-                Professional features, you can switch to the Free plan right away.
+                <template v-if="trialUntil"> ({{ trialUntil }})</template
+                >{{
+                    $t(
+                        ". If you don't need the Professional features, you can switch to the Free plan right away."
+                    )
+                }}
             </div>
 
             <div class="mt-5">
                 <SecondaryButton
                     data-testid="cancel_trial_button"
                     @click="showCancelTrialModal = true">
-                    Cancel trial
+                    {{ $t('Cancel trial') }}
                 </SecondaryButton>
             </div>
 

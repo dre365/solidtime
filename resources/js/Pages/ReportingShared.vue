@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { trans } from 'laravel-vue-i18n';
 import MainContainer from '@/packages/ui/src/MainContainer.vue';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import PageTitle from '@/Components/Common/PageTitle.vue';
@@ -20,7 +21,7 @@ const { data: reportsData } = useQuery({
     enabled: !!getCurrentOrganizationId(),
     queryFn: async () => {
         const organizationId = getCurrentOrganizationId();
-        if (!organizationId) throw new Error('No organization');
+        if (!organizationId) throw new Error(trans('No organization'));
         const data = await fetchAllReports(organizationId);
         return { data };
     },

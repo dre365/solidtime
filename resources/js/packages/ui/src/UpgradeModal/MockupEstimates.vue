@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import { trans } from 'laravel-vue-i18n';
 import { LockClosedIcon } from '@heroicons/vue/16/solid';
 import MockupFrame from './MockupFrame.vue';
 
 const previewRows = [
-    { name: 'Website Redesign', spent: '32h', estimate: '40h', progress: 80, muted: false },
+    { name: trans('Website Redesign'), spent: '32h', estimate: '40h', progress: 80, muted: false },
     { name: 'Mobile App', spent: '11h', estimate: '20h', progress: 55, muted: true },
-    { name: 'Support Retainer', spent: '6h', estimate: '20h', progress: 30, muted: false },
+    { name: trans('Support Retainer'), spent: '6h', estimate: '20h', progress: 30, muted: false },
 ];
 </script>
 
@@ -14,10 +15,10 @@ const previewRows = [
         <div class="px-6 pt-4">
             <div
                 class="grid grid-cols-[1fr_170px] border-b border-gray-300/70 pb-1.5 text-[11px] text-gray-400 dark:border-white/10 dark:text-white/40">
-                <span>Project</span>
+                <span>{{ $t('Project') }}</span>
                 <span class="flex items-center gap-1">
                     <LockClosedIcon class="h-3 w-3" />
-                    Progress
+                    {{ $t('Progress') }}
                 </span>
             </div>
             <div

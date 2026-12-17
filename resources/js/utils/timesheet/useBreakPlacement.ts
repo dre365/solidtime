@@ -60,7 +60,11 @@ export class BreakPlacementSagaError extends Error {
         public readonly operationError: unknown,
         public readonly rollbackErrors: unknown[]
     ) {
-        super(operationError instanceof Error ? operationError.message : 'Break placement failed');
+        super(
+            operationError instanceof Error
+                ? operationError.message
+                : trans('Break placement failed')
+        );
         this.name = 'BreakPlacementSagaError';
     }
 }
@@ -109,7 +113,7 @@ export function useBreakPlacement(deps: BreakPlacementDeps) {
 
     function breakEntryBody(start: string, end: string, memberId?: string): CreateTimeEntryBody {
         const member = memberId ?? getCurrentMembershipId();
-        if (!member) throw new Error('No member context');
+        if (!member) throw new Error(trans('No member context'));
         return {
             member_id: member,
             project_id: null,
@@ -146,7 +150,7 @@ export function useBreakPlacement(deps: BreakPlacementDeps) {
     ): Promise<void> {
         if (replaceBreakId) {
             const existing = timeEntries.value.find((entry) => entry.id === replaceBreakId);
-            if (!existing) throw new Error('Break to update no longer exists');
+            if (!existing) throw new Error(trans('Break to update no longer exists'));
 
             await updateEntry({ ...existing, start, end });
             return;
@@ -198,7 +202,7 @@ export function useBreakPlacement(deps: BreakPlacementDeps) {
     function shiftChanges(shifted: MovableInterval[]): EntryChange[] {
         return shifted.map((shift) => {
             const original = timeEntries.value.find((e) => e.id === shift.id);
-            if (!original) throw new Error('An entry to move no longer exists');
+            if (!original) throw new Error(trans('An entry to move no longer exists'));
             return {
                 original,
                 next: { ...original, start: shift.start, end: shift.end },
@@ -279,7 +283,7 @@ export function useBreakPlacement(deps: BreakPlacementDeps) {
     ): EntryChange | null {
         if (!req.replaceBreakId) return null;
         const original = timeEntries.value.find((entry) => entry.id === req.replaceBreakId);
-        if (!original) throw new Error('Break to update no longer exists');
+        if (!original) throw new Error(trans('Break to update no longer exists'));
         return { original, next: { ...original, start, end } };
     }
 
@@ -433,7 +437,7 @@ export function useBreakPlacement(deps: BreakPlacementDeps) {
         const req = breakPlacementRequest.value;
         if (!req) return;
         const memberId = getCurrentMembershipId();
-        if (!memberId) throw new Error('No member context');
+        if (!memberId) throw new Error(trans('No member context'));
 
         await commitPlacement({ req, breakStart, durationSeconds, memberId });
     }

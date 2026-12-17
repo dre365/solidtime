@@ -95,7 +95,7 @@ export const useNotificationsStore = defineStore('notifications', () => {
                     addNotification('error', trans('The action failed. Please try again later.'));
                 }
             }
-            throw new Error('Failed to handle API request');
+            throw new Error(trans('Failed to handle API request'));
         }
     }
 

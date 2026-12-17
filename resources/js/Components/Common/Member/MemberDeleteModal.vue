@@ -28,7 +28,7 @@ const deleteMutation = useMutation({
     mutationFn: async () => {
         const organizationId = getCurrentOrganizationId();
         if (!organizationId) {
-            throw new Error('No organization ID found');
+            throw new Error(trans('No organization ID found'));
         }
 
         return api.removeMember(undefined, {

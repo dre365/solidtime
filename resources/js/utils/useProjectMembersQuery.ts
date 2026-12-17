@@ -1,3 +1,4 @@
+import { trans } from 'laravel-vue-i18n';
 import { useQuery, useQueryClient } from '@tanstack/vue-query';
 import { api } from '@/packages/api/src';
 import { getCurrentOrganizationId } from '@/utils/useUser';
@@ -33,7 +34,7 @@ export function useProjectMembersQuery(projectId: Ref<string | null> | string) {
         queryFn: async () => {
             const organizationId = getCurrentOrganizationId();
             const pid = projectIdValue.value;
-            if (!organizationId || !pid) throw new Error('No organization or project');
+            if (!organizationId || !pid) throw new Error(trans('No organization or project'));
             const data = await fetchAllProjectMembers(organizationId, pid);
             return { data };
         },

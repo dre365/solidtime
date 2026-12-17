@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { trans } from 'laravel-vue-i18n';
 import { computed } from 'vue';
 import { twMerge } from 'tailwind-merge';
 import BillableIcon from '@/packages/ui/src/Icons/BillableIcon.vue';
@@ -35,9 +36,9 @@ const props = withDefaults(
 
 const tooltipLabel = computed(() => {
     if (billableRatesLocked.value && !active.value) {
-        return 'Billable rates require an upgrade';
+        return trans('Billable rates require an upgrade');
     }
-    return active.value ? 'Billable' : 'Non Billable';
+    return active.value ? trans('Billable') : trans('Non Billable');
 });
 
 const iconColorClasses = computed(() => {

@@ -1,3 +1,4 @@
+import { trans } from 'laravel-vue-i18n';
 import { computed, getCurrentInstance, onUnmounted, ref } from 'vue';
 import { api } from '@/packages/api/src';
 import type { Import, ImportType } from '@/packages/api/src';
@@ -15,7 +16,7 @@ function toBase64(file: File): Promise<string> {
         const reader = new FileReader();
         reader.onload = () => {
             if (typeof reader.result !== 'string') {
-                reject(new Error('Could not read the file'));
+                reject(new Error(trans('Could not read the file')));
                 return;
             }
             // Strip the "data:<type>;base64," prefix
@@ -73,7 +74,7 @@ export function useImports(organizationId: string) {
                         api.getImports({ params: { organization: organizationId } }),
                     ]),
                 undefined,
-                'Could not load the imports'
+                trans('Could not load the imports')
             );
         } catch {
             // The error was shown as a notification
@@ -129,7 +130,7 @@ export function useImports(organizationId: string) {
             try {
                 data = await toBase64(file);
             } catch {
-                addNotification('error', 'Could not read the file');
+                addNotification('error', trans('Could not read the file'));
                 return null;
             }
             let response;

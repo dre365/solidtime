@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { trans } from 'laravel-vue-i18n';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from './dialog';
 import { LockClosedIcon } from '@heroicons/vue/16/solid';
 import { computed, type Component } from 'vue';
@@ -36,43 +37,43 @@ const contents: Record<
 > = {
     'billable-rates': {
         mockup: MockupBillableRates,
-        pill: 'Unlock billable rates',
-        headline: 'Turn tracked hours into revenue',
-        body: 'Upgrade to solidtime Professional to track billable hours',
+        pill: trans('Unlock billable rates'),
+        headline: trans('Turn tracked hours into revenue'),
+        body: trans('Upgrade to solidtime Professional to track billable hours'),
         featureKey: 'rates',
     },
     estimates: {
         mockup: MockupEstimates,
-        pill: 'Unlock time estimates',
-        headline: 'Keep every project on budget',
-        body: 'Upgrade to solidtime Professional to set time estimates',
+        pill: trans('Unlock time estimates'),
+        headline: trans('Keep every project on budget'),
+        body: trans('Upgrade to solidtime Professional to set time estimates'),
         featureKey: 'estimates',
     },
     goals: {
         mockup: MockupGoals,
-        pill: 'Unlock unlimited goals',
-        headline: 'Set a goal for everything that matters',
-        body: 'Upgrade to solidtime Professional to track unlimited goals',
+        pill: trans('Unlock unlimited goals'),
+        headline: trans('Set a goal for everything that matters'),
+        body: trans('Upgrade to solidtime Professional to track unlimited goals'),
     },
     invoicing: {
         mockup: MockupInvoicing,
-        pill: 'Unlock invoicing',
-        headline: 'Get paid for every tracked hour',
-        body: 'Upgrade to solidtime Professional to create invoices',
+        pill: trans('Unlock invoicing'),
+        headline: trans('Get paid for every tracked hour'),
+        body: trans('Upgrade to solidtime Professional to create invoices'),
         featureKey: 'invoicing',
     },
     'pdf-reports': {
         mockup: MockupPdfReports,
-        pill: 'Unlock PDF reports',
-        headline: 'Send reports your clients will read',
-        body: 'Upgrade to solidtime Professional to export PDF reports',
+        pill: trans('Unlock PDF reports'),
+        headline: trans('Send reports your clients will read'),
+        body: trans('Upgrade to solidtime Professional to export PDF reports'),
         featureKey: 'pdf',
     },
     'shareable-reports': {
         mockup: MockupShareableReports,
-        pill: 'Unlock shareable reports',
-        headline: 'Share live reports with one link',
-        body: 'Upgrade to solidtime Professional to share reports',
+        pill: trans('Unlock shareable reports'),
+        headline: trans('Share live reports with one link'),
+        body: trans('Upgrade to solidtime Professional to share reports'),
         featureKey: 'shared',
     },
 };
@@ -130,7 +131,7 @@ const orderedFeatures = computed(() => [
             <div class="px-8 pt-9 pb-6">
                 <UpgradeCtaFooter
                     align="stack"
-                    label="Upgrade to Professional"
+                    :label="$t('Upgrade to Professional')"
                     class="mx-auto max-w-xs"
                     @close="show = false" />
             </div>

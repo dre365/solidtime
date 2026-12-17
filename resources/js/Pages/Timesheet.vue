@@ -133,7 +133,7 @@ const {
 function breakPlanEntryLabel(id: string): string {
     const entry = allTimeEntries.value.find((e) => e.id === id);
     if (!entry) return '';
-    if (entry.type === 'break') return 'Break';
+    if (entry.type === 'break') return trans('Break');
     const project = projects.value.find((p) => p.id === entry.project_id);
     const task = tasks.value.find((t) => t.id === entry.task_id);
     return [project?.name ?? trans('No Project'), task?.name, entry.description]

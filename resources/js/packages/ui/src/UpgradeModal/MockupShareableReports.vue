@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import { trans } from 'laravel-vue-i18n';
 import { LinkIcon, LockClosedIcon } from '@heroicons/vue/16/solid';
 import MockupFrame from './MockupFrame.vue';
 
 const previewRows = [
-    { name: 'Website Redesign', duration: '32h 15min' },
+    { name: trans('Website Redesign'), duration: '32h 15min' },
     { name: 'Mobile App', duration: '18h 40min' },
 ];
 </script>
@@ -23,17 +24,17 @@ const previewRows = [
                 <div
                     class="flex min-w-0 flex-1 items-center gap-1.5 rounded-md bg-gray-100 px-2 py-1 text-[11px] text-gray-500 dark:bg-black/30 dark:text-white/50">
                     <LockClosedIcon class="h-3 w-3 shrink-0 text-gray-400 dark:text-white/30" />
-                    <span class="truncate">app.solidtime.io/shared-report</span>
+                    <span class="truncate">{{ $t('app.solidtime.io/shared-report') }}</span>
                 </div>
                 <span
                     class="flex shrink-0 items-center gap-1 rounded-md border border-gray-200 bg-gray-50 px-2 py-1 text-[11px] font-medium text-gray-700 dark:border-transparent dark:bg-white/15 dark:text-white/90">
                     <LinkIcon class="h-3 w-3" />
-                    Copy link
+                    {{ $t('Copy link') }}
                 </span>
             </div>
             <div class="px-4 pt-2 pb-1.5">
                 <p class="py-1.5 text-xs font-medium text-gray-900 dark:text-white/90">
-                    Acme Corp · October
+                    {{ $t('Acme Corp · October') }}
                 </p>
                 <div
                     v-for="row in previewRows"

@@ -97,8 +97,12 @@ async function submit() {
                         <SelectValue :placeholder="$t('Select currency format')" />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="iso-code-before-with-space">EUR 111</SelectItem>
-                        <SelectItem value="iso-code-after-with-space">111 EUR</SelectItem>
+                        <SelectItem value="iso-code-before-with-space">{{
+                            $t('EUR 111')
+                        }}</SelectItem>
+                        <SelectItem value="iso-code-after-with-space">{{
+                            $t('111 EUR')
+                        }}</SelectItem>
                         <SelectItem value="symbol-before">€111</SelectItem>
                         <SelectItem value="symbol-after">111€</SelectItem>
                         <SelectItem value="symbol-before-with-space">€ 111</SelectItem>
@@ -115,12 +119,24 @@ async function submit() {
                         <SelectValue :placeholder="$t('Select date format')" />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="point-separated-d-m-yyyy">D.M.YYYY</SelectItem>
-                        <SelectItem value="slash-separated-mm-dd-yyyy">MM/DD/YYYY</SelectItem>
-                        <SelectItem value="slash-separated-dd-mm-yyyy">DD/MM/YYYY</SelectItem>
-                        <SelectItem value="hyphen-separated-dd-mm-yyyy">DD-MM-YYYY</SelectItem>
-                        <SelectItem value="hyphen-separated-mm-dd-yyyy">MM-DD-YYYY</SelectItem>
-                        <SelectItem value="hyphen-separated-yyyy-mm-dd">YYYY-MM-DD</SelectItem>
+                        <SelectItem value="point-separated-d-m-yyyy">{{
+                            $t('D.M.YYYY')
+                        }}</SelectItem>
+                        <SelectItem value="slash-separated-mm-dd-yyyy">{{
+                            $t('MM/DD/YYYY')
+                        }}</SelectItem>
+                        <SelectItem value="slash-separated-dd-mm-yyyy">{{
+                            $t('DD/MM/YYYY')
+                        }}</SelectItem>
+                        <SelectItem value="hyphen-separated-dd-mm-yyyy">{{
+                            $t('DD-MM-YYYY')
+                        }}</SelectItem>
+                        <SelectItem value="hyphen-separated-mm-dd-yyyy">{{
+                            $t('MM-DD-YYYY')
+                        }}</SelectItem>
+                        <SelectItem value="hyphen-separated-yyyy-mm-dd">{{
+                            $t('YYYY-MM-DD')
+                        }}</SelectItem>
                     </SelectContent>
                 </Select>
             </Field>

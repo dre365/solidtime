@@ -72,7 +72,7 @@ const logout = () => {
                         :href="route('filament-impersonate.leave')"
                         class="inline-flex items-center gap-2.5 w-full">
                         <ArrowUturnLeftIcon class="w-5 h-5 text-icon-default" />
-                        <span>Exit impersonation</span>
+                        <span>{{ $t('Exit impersonation') }}</span>
                     </a>
                 </DropdownMenuItem>
 

@@ -285,8 +285,8 @@ const emit = defineEmits<{
                                 <button
                                     type="button"
                                     class="rounded p-0.5 text-text-secondary hover:bg-black/5 hover:text-foreground dark:hover:bg-white/5"
-                                    aria-label="Add suggested time entry"
-                                    title="Add"
+                                    :aria-label="$t('Add suggested time entry')"
+                                    :title="$t('Add')"
                                     data-testid="calendar_suggestion_accept"
                                     @click.stop="emit('accept-suggestion', sbox.suggestion)">
                                     <CheckIcon class="h-3.5 w-3.5" />
@@ -294,8 +294,8 @@ const emit = defineEmits<{
                                 <button
                                     type="button"
                                     class="rounded p-0.5 text-muted-foreground hover:bg-black/5 hover:text-foreground dark:hover:bg-white/5"
-                                    aria-label="Dismiss suggestion"
-                                    title="Dismiss"
+                                    :aria-label="$t('Dismiss suggestion')"
+                                    :title="$t('Dismiss')"
                                     data-testid="calendar_suggestion_dismiss"
                                     @click.stop="emit('dismiss-suggestion', sbox.suggestion)">
                                     <XMarkIcon class="h-3.5 w-3.5" />
@@ -449,9 +449,9 @@ const emit = defineEmits<{
                         <div
                             v-if="getActivityBoxActivities(run.summary).length > 5"
                             class="mt-1 text-[11px] opacity-70 italic">
-                            ...and
+                            {{ $t('...and') }}
                             {{ getActivityBoxActivities(run.summary).length - 5 }}
-                            more
+                            {{ $t('more') }}
                         </div>
                     </div>
                 </TooltipContent>

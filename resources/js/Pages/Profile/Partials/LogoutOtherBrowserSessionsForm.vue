@@ -51,20 +51,25 @@ const closeModal = () => {
 
 <template>
     <ActionSection>
-        <template #title> Sessions </template>
+        <template #title> {{ $t('Sessions') }} </template>
 
         <template #description>
-            Manage and log out your active sessions on other browsers, devices and apps.
+            {{ $t('Manage and log out your active sessions on other browsers, devices and apps.') }}
         </template>
 
         <template #content>
             <div class="max-w-xl text-sm text-text-secondary">
-                If necessary, you may log out of all of your other browser sessions and apps across
-                all of your devices. Some of your recent sessions are listed below; however, this
-                list may not be exhaustive.
+                {{
+                    $t(
+                        'If necessary, you may log out of all of your other browser sessions and apps across all of your devices. Some of your recent sessions are listed below; however, this list may not be exhaustive.'
+                    )
+                }}
                 <template v-if="confirmsWithPassword">
-                    If you feel your account has been compromised, you should also update your
-                    password.
+                    {{
+                        $t(
+                            'If you feel your account has been compromised, you should also update your password.'
+                        )
+                    }}
                 </template>
             </div>
 
@@ -115,9 +120,11 @@ const closeModal = () => {
                                 <span
                                     v-if="session.is_current_device"
                                     class="text-green-500 font-semibold"
-                                    >This device</span
+                                    >{{ $t('This device') }}</span
                                 >
-                                <span v-else>Last active {{ session.last_active }}</span>
+                                <span v-else
+                                    >{{ $t('Last active') }} {{ session.last_active }}</span
+                                >
                             </div>
                         </div>
                     </div>
@@ -151,27 +158,35 @@ const closeModal = () => {
                         </div>
 
                         <div class="text-xs text-text-secondary">
-                            Signed in {{ appSession.last_active }}
+                            {{ $t('Signed in') }} {{ appSession.last_active }}
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="flex items-center mt-5">
-                <PrimaryButton @click="confirmLogout"> Log Out Other Sessions </PrimaryButton>
+                <PrimaryButton @click="confirmLogout">
+                    {{ $t('Log Out Other Sessions') }}
+                </PrimaryButton>
 
-                <ActionMessage :on="form.recentlySuccessful" class="ms-3"> Done. </ActionMessage>
+                <ActionMessage :on="form.recentlySuccessful" class="ms-3">
+                    {{ $t('Done.') }}
+                </ActionMessage>
             </div>
 
             <!-- Log Out Other Devices Confirmation Modal -->
             <DialogModal :show="confirmingLogout" @close="closeModal">
-                <template #title> Log Out Other Sessions </template>
+                <template #title> {{ $t('Log Out Other Sessions') }} </template>
 
                 <template #content>
-                    Log out of your other browser sessions and apps across all of your devices.
-                    <template v-if="confirmsWithPassword"
-                        >Please enter your password to confirm.</template
-                    >
+                    {{
+                        $t(
+                            'Log out of your other browser sessions and apps across all of your devices.'
+                        )
+                    }}
+                    <template v-if="confirmsWithPassword">{{
+                        $t('Please enter your password to confirm.')
+                    }}</template>
 
                     <IdentityConfirmationInput
                         v-if="confirmsWithPassword"
@@ -186,14 +201,14 @@ const closeModal = () => {
                 </template>
 
                 <template #footer>
-                    <SecondaryButton @click="closeModal"> Cancel </SecondaryButton>
+                    <SecondaryButton @click="closeModal"> {{ $t('Cancel') }} </SecondaryButton>
 
                     <PrimaryButton
                         class="ms-3"
                         :class="{ 'opacity-25': form.processing }"
                         :disabled="form.processing"
                         @click="logoutOtherBrowserSessions">
-                        Log Out Other Sessions
+                        {{ $t('Log Out Other Sessions') }}
                     </PrimaryButton>
                 </template>
             </DialogModal>

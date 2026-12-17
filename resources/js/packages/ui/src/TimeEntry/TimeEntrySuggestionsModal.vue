@@ -183,7 +183,7 @@ function showsControls(suggestion: CalendarSuggestion) {
             <span data-testid="suggestions_modal_title">
                 {{ title }}
                 <span class="font-normal text-text-tertiary">
-                    · {{ suggestions.length }} suggested
+                    · {{ suggestions.length }} {{ $t('suggested') }}
                     {{ suggestions.length === 1 ? 'entry' : 'entries' }}
                 </span>
             </span>
@@ -238,8 +238,8 @@ function showsControls(suggestion: CalendarSuggestion) {
                             <div class="flex items-center gap-3">
                                 <input
                                     :value="suggestion.description ?? ''"
-                                    placeholder="Add a description"
-                                    aria-label="Description"
+                                    :placeholder="$t('Add a description')"
+                                    :aria-label="$t('Description')"
                                     class="-mx-1.5 min-w-0 flex-1 rounded-md border-0 bg-transparent px-1.5 py-0.5 text-base font-medium text-text-primary placeholder:text-text-tertiary hover:bg-tertiary focus:bg-tertiary focus:ring-0"
                                     data-testid="suggestions_modal_description"
                                     @blur="updateDescription(suggestion, $event)"
@@ -295,7 +295,7 @@ function showsControls(suggestion: CalendarSuggestion) {
                                     class="justify-center"
                                     data-testid="suggestions_modal_dismiss"
                                     @click.stop="act('dismiss', suggestion)">
-                                    Dismiss
+                                    {{ $t('Dismiss') }}
                                 </SecondaryButton>
                                 <SecondaryButton
                                     type="button"
@@ -304,7 +304,7 @@ function showsControls(suggestion: CalendarSuggestion) {
                                     class="justify-center"
                                     data-testid="suggestions_modal_accept"
                                     @click.stop="act('accept', suggestion)">
-                                    Add
+                                    {{ $t('Add') }}
                                 </SecondaryButton>
                             </div>
                         </div>
@@ -325,14 +325,18 @@ function showsControls(suggestion: CalendarSuggestion) {
         </template>
         <template #footer>
             <div class="flex w-full items-center justify-between gap-2">
-                <span class="text-sm text-text-tertiary">{{ totalDuration }} suggested</span>
+                <span class="text-sm text-text-tertiary"
+                    >{{ totalDuration }} {{ $t('suggested') }}</span
+                >
                 <div class="flex gap-2">
-                    <SecondaryButton type="button" @click="show = false">Close</SecondaryButton>
+                    <SecondaryButton type="button" @click="show = false">{{
+                        $t('Close')
+                    }}</SecondaryButton>
                     <PrimaryButton
                         type="button"
                         data-testid="suggestions_modal_add_all"
                         @click="addAll">
-                        Add all
+                        {{ $t('Add all') }}
                     </PrimaryButton>
                 </div>
             </div>

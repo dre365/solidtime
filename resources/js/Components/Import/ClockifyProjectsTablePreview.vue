@@ -1,21 +1,22 @@
 <script setup lang="ts">
+import { trans } from 'laravel-vue-i18n';
 // Projects table in Clockify with the Export menu open
-const columns = ['Name', 'Client', 'Tracked'];
-const menuItems = ['Save as CSV', 'Save as Excel', 'Customize...'];
+const columns = ['Name', trans('Client'), trans('Tracked')];
+const menuItems = [trans('Save as CSV'), trans('Save as Excel'), 'Customize...'];
 </script>
 
 <template>
     <div
         role="img"
-        aria-label="Projects table in Clockify with the Export menu at its top right opened"
+        :aria-label="$t('Projects table in Clockify with the Export menu at its top right opened')"
         class="relative w-full max-w-md select-none">
         <div class="overflow-hidden border border-card-border bg-card-background">
             <div
                 class="flex h-8 items-center justify-between border-b border-card-border bg-card-background-active">
-                <span class="px-3 text-[11px] text-text-secondary">Projects</span>
+                <span class="px-3 text-[11px] text-text-secondary">{{ $t('Projects') }}</span>
                 <span
                     class="flex h-full items-center gap-1 border-l border-card-border px-3 text-[11px] text-text-primary">
-                    Export
+                    {{ $t('Export') }}
                     <svg viewBox="0 0 8 5" class="h-1 w-1.5 fill-text-secondary">
                         <path d="M0 0h8L4 5z" />
                     </svg>
@@ -38,7 +39,7 @@ const menuItems = ['Save as CSV', 'Save as Excel', 'Customize...'];
                 <span class="h-3 w-3 flex-none rounded-[2px] border border-input-border"></span>
                 <span class="flex flex-1 items-center gap-1.5">
                     <span class="h-1 w-1 rounded-full bg-[#A5489B]"></span>
-                    Website
+                    {{ $t('Website') }}
                 </span>
                 <span class="flex-1 text-text-secondary">–</span>
                 <span class="flex-1 text-text-secondary">–</span>

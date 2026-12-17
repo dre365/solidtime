@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { trans } from 'laravel-vue-i18n';
 import { computed, watch } from 'vue';
 import { DialogRoot, DialogPortal, DialogOverlay, DialogContent } from 'reka-ui';
 import {
@@ -29,7 +30,7 @@ const props = withDefaults(
     }>(),
     {
         entityResults: () => [],
-        placeholder: 'Type a command or search...',
+        placeholder: trans('Type a command or search...'),
     }
 );
 

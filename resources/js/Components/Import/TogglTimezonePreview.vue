@@ -15,10 +15,10 @@ const label = computed(() => `(UTC${timezoneOffset(timezone)}) ${timezone}`);
         role="img"
         :aria-label="`Account timezone in the Toggl account settings set to ${label}`"
         class="w-full max-w-md rounded-lg border border-card-border bg-card-background px-4 py-3 select-none">
-        <div class="text-xs font-semibold text-text-primary">Time Preferences</div>
+        <div class="text-xs font-semibold text-text-primary">{{ $t('Time Preferences') }}</div>
         <div class="my-2.5 border-t border-card-border"></div>
         <div class="text-[10px] font-medium uppercase tracking-wide text-text-tertiary">
-            Account timezone
+            {{ $t('Account timezone') }}
         </div>
         <div
             class="mt-1 flex w-64 max-w-full items-center justify-between gap-2 rounded-md border border-input-border bg-input-background px-3 py-1.5 text-xs text-text-primary">

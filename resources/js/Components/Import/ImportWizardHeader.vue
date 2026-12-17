@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { trans } from 'laravel-vue-i18n';
 import { computed } from 'vue';
 import type { ImportSource } from './importSources';
 import ImportSourceLogo from './ImportSourceLogo.vue';
@@ -28,7 +29,7 @@ const allSegments = computed<ImportProgressSegment[]>(() => [
         ? [
               {
                   key: 'preparation',
-                  title: 'Preparation',
+                  title: trans('Preparation'),
                   done: props.screen >= 0,
                   current: props.screen < 0,
               },
@@ -39,7 +40,7 @@ const allSegments = computed<ImportProgressSegment[]>(() => [
 
 const status = computed(() => {
     if (props.screen >= props.segments.length) {
-        return 'Summary';
+        return trans('Summary');
     }
     const stepNumber = props.screen + (hasPreparation.value ? 2 : 1);
     return `Step ${stepNumber} of ${allSegments.value.length}`;
@@ -76,7 +77,7 @@ function dotClass(segment: ImportProgressSegment): string {
             type="button"
             class="text-sm text-text-secondary hover:text-text-primary whitespace-nowrap"
             @click="$emit('changeSource')">
-            Change source
+            {{ $t('Change source') }}
         </button>
     </div>
 </template>

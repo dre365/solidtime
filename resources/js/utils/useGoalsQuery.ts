@@ -1,3 +1,4 @@
+import { trans } from 'laravel-vue-i18n';
 import { useQuery, useQueryClient, type QueryClient } from '@tanstack/vue-query';
 import { api } from '@/packages/api/src';
 import { getCurrentOrganizationId } from '@/utils/useUser';
@@ -25,7 +26,7 @@ export function goalsQueryOptions(archived: GoalArchivedFilter = 'false') {
         queryKey: ['goals', getCurrentOrganizationId(), archived],
         queryFn: async () => {
             const organizationId = getCurrentOrganizationId();
-            if (!organizationId) throw new Error('No organization');
+            if (!organizationId) throw new Error(trans('No organization'));
             const data = await fetchAllGoals(organizationId, archived);
             return { data };
         },

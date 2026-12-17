@@ -284,7 +284,7 @@ export function useTimesheetCellMutations(
 
         const orgId = requireOrgId();
         const memberId = getCurrentMembershipId();
-        if (!memberId) throw new Error('No member context');
+        if (!memberId) throw new Error(trans('No member context'));
 
         const body: CreateTimeEntryBody = {
             member_id: memberId,
@@ -387,7 +387,7 @@ export function useTimesheetCellMutations(
 
     function requireOrgId(): string {
         const id = getCurrentOrganizationId();
-        if (!id) throw new Error('No organization context');
+        if (!id) throw new Error(trans('No organization context'));
         return id;
     }
 

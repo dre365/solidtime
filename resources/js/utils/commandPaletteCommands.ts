@@ -131,7 +131,7 @@ export function createNavigationCommands(
         },
         {
             id: 'nav-goals',
-            label: 'Go to Goals',
+            label: trans('Go to Goals'),
             icon: Target,
             keywords: ['goals', 'targets', 'habits', 'progress'],
             group: 'navigation',
@@ -453,7 +453,7 @@ export function createCreateCommands(
         },
         {
             id: 'create-goal',
-            label: 'Create Goal',
+            label: trans('Create Goal'),
             icon: Target,
             keywords: ['new goal', 'add goal', 'create', 'target'],
             group: 'create',

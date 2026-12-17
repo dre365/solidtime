@@ -13,7 +13,7 @@ const { requestUpgrade } = useBillableRatesLock();
             variant="ghost"
             size="icon"
             class="h-6 w-6 text-text-tertiary hover:text-text-primary"
-            aria-label="Upgrade to unlock billable rates"
+            :aria-label="$t('Upgrade to unlock billable rates')"
             data-testid="billable_rates_locked_button"
             @click.prevent.stop="requestUpgrade">
             <LockClosedIcon />

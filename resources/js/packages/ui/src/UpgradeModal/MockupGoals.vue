@@ -1,18 +1,25 @@
 <script setup lang="ts">
+import { trans } from 'laravel-vue-i18n';
 import { LockClosedIcon } from '@heroicons/vue/16/solid';
 import MockupFrame from './MockupFrame.vue';
 
 // Note: The first goal is the one of the free plan, the others are locked
 const previewGoals = [
     {
-        name: 'Billable hours per month',
+        name: trans('Billable hours per month'),
         tracked: '62h',
         target: '80h',
         progress: 78,
         locked: false,
     },
-    { name: 'Deep work per week', tracked: '14h', target: '20h', progress: 70, locked: true },
-    { name: 'Support per week', tracked: '3h', target: '8h', progress: 40, locked: true },
+    {
+        name: trans('Deep work per week'),
+        tracked: '14h',
+        target: '20h',
+        progress: 70,
+        locked: true,
+    },
+    { name: trans('Support per week'), tracked: '3h', target: '8h', progress: 40, locked: true },
 ];
 </script>
 
@@ -21,8 +28,8 @@ const previewGoals = [
         <div class="px-6 pt-4">
             <div
                 class="grid grid-cols-[1fr_170px] border-b border-gray-300/70 pb-1.5 text-[11px] text-gray-400 dark:border-white/10 dark:text-white/40">
-                <span>Goal</span>
-                <span>Progress</span>
+                <span>{{ $t('Goal') }}</span>
+                <span>{{ $t('Progress') }}</span>
             </div>
             <div
                 v-for="goal in previewGoals"

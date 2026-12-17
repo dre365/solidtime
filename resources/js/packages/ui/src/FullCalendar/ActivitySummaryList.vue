@@ -11,7 +11,7 @@ defineProps<{
 
 <template>
     <template v-if="summary.activities.length">
-        <div class="mt-0.5 opacity-70">{{ activeLabel }} active</div>
+        <div class="mt-0.5 opacity-70">{{ activeLabel }} {{ $t('active') }}</div>
         <div
             v-for="activity in summary.activities"
             :key="activityKey(activity)"

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { trans } from 'laravel-vue-i18n';
 import { computed, ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import {
@@ -174,7 +175,7 @@ function formatDate(value: string | null): string {
 
 function formatReport(report: ImportReport | null): string {
     if (report === null) {
-        return 'Imported';
+        return trans('Imported');
     }
     const parts: [number, string, string][] = [
         [report.time_entries.created, 'time entry', 'time entries'],
@@ -191,7 +192,8 @@ function formatReport(report: ImportReport | null): string {
                 `${count.toLocaleString()} ${count === 1 ? singular : plural}`
         );
     const skipped = report.time_entries.skipped;
-    const summary = created.length > 0 ? `Created ${created.join(', ')}` : 'Nothing new to create';
+    const summary =
+        created.length > 0 ? `Created ${created.join(', ')}` : trans('Nothing new to create');
     if (skipped > 0) {
         return `${summary}. Skipped ${skipped.toLocaleString()} existing ${skipped === 1 ? 'time entry' : 'time entries'}`;
     }
@@ -201,9 +203,11 @@ function formatReport(report: ImportReport | null): string {
 function importDescription(item: Import): string {
     switch (item.status) {
         case 'pending':
-            return 'Waiting to start…';
+            return trans('Waiting to start…');
         case 'running':
-            return 'Importing… You can leave this page, the import continues in the background.';
+            return trans(
+                'Importing… You can leave this page, the import continues in the background.'
+            );
         case 'completed':
             return formatReport(item.report);
         case 'failed':
@@ -261,28 +265,30 @@ const acceptedFiles = computed(() => {
 
 const uploadTitle = computed(() => {
     if (props.state.uploading.value) {
-        return 'Uploading…';
+        return trans('Uploading…');
     }
     if (activeImport.value !== null) {
-        return 'Another import is running';
+        return trans('Another import is running');
     }
     const step = currentStep.value;
     if (step === null) {
         return '';
     }
     if (currentStepDone.value) {
-        return step.repeat ? 'Add the next file' : 'Import another file';
+        return step.repeat ? trans('Add the next file') : trans('Import another file');
     }
-    return step.format === 'File' ? 'Choose the file' : `Choose the ${step.format} file`;
+    return step.format === 'File' ? trans('Choose the file') : `Choose the ${step.format} file`;
 });
 
 const uploadHint = computed(() => {
     if (activeImport.value !== null && !props.state.uploading.value) {
         return activeIsOnScreen.value
-            ? 'The next file can be added when this import has finished.'
-            : 'Files can be added when it has finished. You can still go through the other steps.';
+            ? trans('The next file can be added when this import has finished.')
+            : trans(
+                  'Files can be added when it has finished. You can still go through the other steps.'
+              );
     }
-    return 'Drop it here or click to choose. It is imported right away.';
+    return trans('Drop it here or click to choose. It is imported right away.');
 });
 
 async function importFile(file: File | undefined) {
@@ -352,15 +358,15 @@ const isLastStep = computed(() => screen.value === steps.value.length - 1);
 
 const nextLabel = computed(() => {
     if (isSummary.value) {
-        return 'Import from another tool';
+        return trans('Import from another tool');
     }
     if (screen.value === PREPARE) {
-        return 'Continue';
+        return trans('Continue');
     }
     if (currentStepDone.value) {
-        return isLastStep.value ? 'Finish' : 'Next';
+        return isLastStep.value ? trans('Finish') : trans('Next');
     }
-    return isLastStep.value ? 'Skip and finish' : 'Skip';
+    return isLastStep.value ? trans('Skip and finish') : trans('Skip');
 });
 
 const summaryRows = computed(() =>
@@ -413,14 +419,14 @@ function isActive(item: Import): boolean {
                             : 'are waiting to be imported'
                     }}.
                 </template>
-                <template v-else>An import is running.</template>
+                <template v-else>{{ $t('An import is running.') }}</template>
             </p>
             <button
                 v-if="activeLocation"
                 type="button"
                 class="text-sm text-text-primary hover:underline"
                 @click="showActiveImport">
-                Show
+                {{ $t('Show') }}
             </button>
         </div>
 
@@ -429,8 +435,8 @@ function isActive(item: Import): boolean {
                 v-if="state.loadFailed.value"
                 data-testid="import_load_failed"
                 class="flex flex-col items-center gap-3 py-10 text-center">
-                <p class="text-text-secondary">The imports could not be loaded.</p>
-                <SecondaryButton @click="state.load()">Try again</SecondaryButton>
+                <p class="text-text-secondary">{{ $t('The imports could not be loaded.') }}</p>
+                <SecondaryButton @click="state.load()">{{ $t('Try again') }}</SecondaryButton>
             </div>
             <div v-else-if="!state.loaded.value" class="flex justify-center py-10">
                 <LoadingSpinner />
@@ -440,11 +446,14 @@ function isActive(item: Import): boolean {
             <template v-else-if="!source">
                 <div class="space-y-1">
                     <h3 class="text-base font-semibold text-text-primary">
-                        Where is your data now?
+                        {{ $t('Where is your data now?') }}
                     </h3>
                     <p class="text-text-secondary">
-                        Pick the tool. We show you what to export there and in which order to import
-                        the files.
+                        {{
+                            $t(
+                                'Pick the tool. We show you what to export there and in which order to import the files.'
+                            )
+                        }}
                     </p>
                 </div>
                 <button
@@ -456,10 +465,10 @@ function isActive(item: Import): boolean {
                     <ImportSourceLogo :source="continueSuggestion.source.id" size="small" />
                     <span class="flex-1 min-w-0">
                         <span class="block font-medium text-text-primary">
-                            Continue with {{ continueSuggestion.source.name }}
+                            {{ $t('Continue with') }} {{ continueSuggestion.source.name }}
                         </span>
                         <span class="block text-xs text-text-secondary">
-                            Next: {{ stepLabel(continueSuggestion.step) }}
+                            {{ $t('Next:') }} {{ stepLabel(continueSuggestion.step) }}
                         </span>
                     </span>
                     <span class="text-text-secondary" aria-hidden="true">→</span>
@@ -482,14 +491,14 @@ function isActive(item: Import): boolean {
                     </button>
                 </div>
                 <p class="text-xs text-text-tertiary">
-                    Using another tool? Export a CSV and use Generic CSV.
+                    {{ $t('Using another tool? Export a CSV and use Generic CSV.') }}
                 </p>
             </template>
 
             <!-- Preparation -->
             <template v-else-if="screen === PREPARE">
                 <h3 class="text-base font-semibold text-text-primary">
-                    Before you export from {{ source.name }}
+                    {{ $t('Before you export from') }} {{ source.name }}
                 </h3>
                 <ImportChecklist :items="source.prerequisites" />
             </template>
@@ -498,7 +507,7 @@ function isActive(item: Import): boolean {
             <template v-else-if="currentStep">
                 <div class="space-y-1">
                     <div class="text-xs font-medium text-accent-300">
-                        File {{ screen + 1 }} of {{ steps.length }}
+                        {{ $t('File') }} {{ screen + 1 }} {{ $t('of') }} {{ steps.length }}
                         <template v-if="currentStep.format !== 'File'">
                             · {{ currentStep.format }}</template
                         >
@@ -507,7 +516,9 @@ function isActive(item: Import): boolean {
                         <template v-if="currentStep.format === 'File'">{{
                             currentStep.title
                         }}</template>
-                        <template v-else>Export the {{ currentStep.title.toLowerCase() }}</template>
+                        <template v-else
+                            >{{ $t('Export the') }} {{ currentStep.title.toLowerCase() }}</template
+                        >
                     </h3>
                     <p v-if="currentStep.note" class="max-w-md text-text-secondary">
                         {{ currentStep.note }}
@@ -588,15 +599,20 @@ function isActive(item: Import): boolean {
                 <div class="space-y-1">
                     <h3 class="text-base font-semibold text-text-primary">
                         <template v-if="summaryHasImports"
-                            >Import from {{ source.name }} done</template
+                            >{{ $t('Import from') }} {{ source.name }} {{ $t('done') }}</template
                         >
-                        <template v-else>Nothing imported from {{ source.name }} yet</template>
+                        <template v-else
+                            >{{ $t('Nothing imported from') }} {{ source.name }}
+                            {{ $t('yet') }}</template
+                        >
                     </h3>
                     <p class="text-text-secondary">
-                        <template v-if="summaryHasImports"
-                            >This is what was imported for each step.</template
-                        >
-                        <template v-else>Go back to a step and add its file to import it.</template>
+                        <template v-if="summaryHasImports">{{
+                            $t('This is what was imported for each step.')
+                        }}</template>
+                        <template v-else>{{
+                            $t('Go back to a step and add its file to import it.')
+                        }}</template>
                     </p>
                 </div>
                 <ul class="space-y-1.5">
@@ -624,20 +640,23 @@ function isActive(item: Import): boolean {
                                 >
                             </span>
                             <span v-if="row.imports.length === 0" class="block text-text-secondary">
-                                Not imported.
+                                {{ $t('Not imported.') }}
                                 <button
                                     type="button"
                                     class="underline hover:text-text-primary"
                                     @click="screen = index">
-                                    Go to step
+                                    {{ $t('Go to step') }}
                                 </button>
                             </span>
                         </span>
                     </li>
                 </ul>
                 <p v-if="summaryCreatedMembers" class="text-text-secondary">
-                    People from the files were added as placeholder members. Invite them from
-                    Members so they can see their time entries.
+                    {{
+                        $t(
+                            'People from the files were added as placeholder members. Invite them from Members so they can see their time entries.'
+                        )
+                    }}
                 </p>
             </template>
         </div>
@@ -645,7 +664,9 @@ function isActive(item: Import): boolean {
         <div
             v-if="source"
             class="flex items-center gap-2 px-4 py-3 bg-card-background border-t border-card-background-separator sm:px-5">
-            <SecondaryButton data-testid="import_wizard_back" @click="goBack">Back</SecondaryButton>
+            <SecondaryButton data-testid="import_wizard_back" @click="goBack">{{
+                $t('Back')
+            }}</SecondaryButton>
             <span class="flex-1"></span>
             <PrimaryButton type="button" data-testid="import_wizard_next" @click="goNext">
                 {{ nextLabel }}
@@ -656,26 +677,35 @@ function isActive(item: Import): boolean {
             :show="showSkipConfirmation"
             max-width="lg"
             @close="showSkipConfirmation = false">
-            <template #title>Skip without importing?</template>
+            <template #title>{{ $t('Skip without importing?') }}</template>
             <template #content>
                 <p v-if="currentStep && source">
-                    You did not import the {{ currentStep.title.toLowerCase() }} from
-                    {{ source.name }} yet.
+                    {{ $t('You did not import the') }} {{ currentStep.title.toLowerCase() }}
+                    {{ $t('from') }} {{ source.name }} {{ $t('yet.') }}
                     <template v-if="currentStep.skipWarning">
                         {{ currentStep.skipWarning }}
                     </template>
                     <template v-else>
-                        If you skip this step they will be missing in {{ whitelabel.name }}.
+                        {{ $t('If you skip this step they will be missing in') }}
+                        {{ whitelabel.name }}.
                     </template>
-                    <template v-if="isLastStep">You can come back to it later.</template>
+                    <template v-if="isLastStep">{{
+                        $t('You can come back to it later.')
+                    }}</template>
                     <template v-else>
-                        Import it before the next steps, a later import does not update what already
-                        exists in {{ whitelabel.name }}.
+                        {{
+                            $t(
+                                'Import it before the next steps, a later import does not update what already exists in'
+                            )
+                        }}
+                        {{ whitelabel.name }}.
                     </template>
                 </p>
             </template>
             <template #footer>
-                <SecondaryButton @click="showSkipConfirmation = false">Go back</SecondaryButton>
+                <SecondaryButton @click="showSkipConfirmation = false">{{
+                    $t('Go back')
+                }}</SecondaryButton>
                 <PrimaryButton
                     class="ms-3"
                     data-testid="import_wizard_skip_confirm"

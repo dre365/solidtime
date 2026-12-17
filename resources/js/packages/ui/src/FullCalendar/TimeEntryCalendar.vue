@@ -814,9 +814,9 @@ function getEventTimeRange(
         <div v-if="loading" class="flex items-center justify-center h-full">
             <div class="flex flex-col items-center">
                 <LoadingSpinner class="ml-0 mr-0" />
-                <span class="py-3 font-medium text-sm text-muted-foreground text-center"
-                    >Loading calendar</span
-                >
+                <span class="py-3 font-medium text-sm text-muted-foreground text-center">{{
+                    $t('Loading calendar')
+                }}</span>
             </div>
         </div>
 
@@ -1112,14 +1112,14 @@ function getEventTimeRange(
                             data-testid="calendar_suggestion_menu_accept"
                             @select="emit('accept-suggestion', contextMenuSuggestion)">
                             <CheckIcon class="w-4 h-4 text-icon-default" />
-                            <span>Add Time Entry</span>
+                            <span>{{ $t('Add Time Entry') }}</span>
                         </ContextMenuItem>
                         <ContextMenuItem
                             class="space-x-3"
                             data-testid="calendar_suggestion_menu_edit"
                             @select="openSuggestionModal(contextMenuSuggestion)">
                             <PencilIcon class="w-4 h-4 text-icon-default" />
-                            <span>Edit and Add</span>
+                            <span>{{ $t('Edit and Add') }}</span>
                         </ContextMenuItem>
                         <ContextMenuSeparator />
                         <ContextMenuItem
@@ -1127,13 +1127,13 @@ function getEventTimeRange(
                             data-testid="calendar_suggestion_menu_dismiss"
                             @select="emit('dismiss-suggestion', contextMenuSuggestion)">
                             <XMarkIcon class="w-4 h-4 text-icon-default" />
-                            <span>Dismiss</span>
+                            <span>{{ $t('Dismiss') }}</span>
                         </ContextMenuItem>
                     </template>
                     <template v-else-if="contextMenuTimeEntry && contextMenuTimeEntry.end !== null">
                         <ContextMenuItem class="space-x-3" @select="handleContextEdit()">
                             <PencilIcon class="w-4 h-4 text-icon-default" />
-                            <span>Edit</span>
+                            <span>{{ $t('Edit') }}</span>
                         </ContextMenuItem>
                         <!-- Duplicate/Split create a new entry of the same type, which the
                              server rejects for breaks when breaks are disabled -->
@@ -1142,47 +1142,47 @@ function getEventTimeRange(
                             class="space-x-3"
                             @select="handleContextDuplicate()">
                             <DocumentDuplicateIcon class="w-4 h-4 text-icon-default" />
-                            <span>Duplicate</span>
+                            <span>{{ $t('Duplicate') }}</span>
                         </ContextMenuItem>
                         <ContextMenuItem
                             v-if="contextMenuTimeEntry.type !== 'break' || breaksEnabled"
                             class="space-x-3"
                             @select="handleContextSplit()">
                             <ScissorsIcon class="w-4 h-4 text-icon-default" />
-                            <span>Split</span>
+                            <span>{{ $t('Split') }}</span>
                         </ContextMenuItem>
                         <ContextMenuSeparator />
                         <ContextMenuItem
                             class="space-x-3 text-destructive"
                             @select="handleContextDelete()">
                             <TrashIcon class="w-4 h-4 text-icon-default" />
-                            <span>Delete</span>
+                            <span>{{ $t('Delete') }}</span>
                         </ContextMenuItem>
                     </template>
                     <template v-else-if="contextMenuTimeEntry && contextMenuTimeEntry.end === null">
                         <ContextMenuItem class="space-x-3" @select="handleContextStop()">
                             <StopIcon class="w-4 h-4 text-icon-default" />
-                            <span>Stop</span>
+                            <span>{{ $t('Stop') }}</span>
                         </ContextMenuItem>
                         <ContextMenuSeparator />
                         <ContextMenuItem
                             class="space-x-3 text-destructive"
                             @select="handleContextDiscard()">
                             <XMarkIcon class="w-4 h-4 text-icon-default" />
-                            <span>Discard</span>
+                            <span>{{ $t('Discard') }}</span>
                         </ContextMenuItem>
                     </template>
                     <template v-else>
                         <ContextMenuItem class="space-x-3" @select="handleContextCreate()">
                             <PlusIcon class="w-4 h-4 text-icon-default" />
-                            <span>Create Time Entry</span>
+                            <span>{{ $t('Create Time Entry') }}</span>
                         </ContextMenuItem>
                         <ContextMenuItem
                             v-if="breaksEnabled"
                             class="space-x-3"
                             @select="handleContextCreateBreak()">
                             <Coffee class="w-4 h-4 text-icon-default" />
-                            <span>Add Break</span>
+                            <span>{{ $t('Add Break') }}</span>
                         </ContextMenuItem>
                         <template v-if="enableActivityRules && contextMenuActivities.length">
                             <ContextMenuSeparator />
@@ -1194,7 +1194,7 @@ function getEventTimeRange(
                                 @select="emit('create-activity-rule', activity)">
                                 <SparklesIcon class="w-4 h-4 text-icon-default" />
                                 <span class="truncate max-w-[220px]"
-                                    >Create rule for {{ activity.appName }}</span
+                                    >{{ $t('Create rule for') }} {{ activity.appName }}</span
                                 >
                             </ContextMenuItem>
                         </template>

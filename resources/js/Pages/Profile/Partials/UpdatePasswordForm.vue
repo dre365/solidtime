@@ -38,25 +38,31 @@ const updatePassword = () => {
 
 <template>
     <FormSection @submitted="updatePassword">
-        <template #title> Update Password </template>
+        <template #title> {{ $t('Update Password') }} </template>
 
         <template #description>
-            <span class="block"
-                >Ensure your account is using a long, random password to stay secure.</span
-            >
+            <span class="block">{{
+                $t('Ensure your account is using a long, random password to stay secure.')
+            }}</span>
             <span class="block mt-3">
-                Changing your password logs you out of all other browser sessions. The desktop app
-                and your API tokens stay signed in.
+                {{
+                    $t(
+                        'Changing your password logs you out of all other browser sessions. The desktop app and your API tokens stay signed in.'
+                    )
+                }}
             </span>
             <span class="block mt-3">
-                If you are changing your password because you think your account was compromised,
-                also log out your apps under "Sessions" and revoke your API tokens.
+                {{
+                    $t(
+                        'If you are changing your password because you think your account was compromised, also log out your apps under "Sessions" and revoke your API tokens.'
+                    )
+                }}
             </span>
         </template>
 
         <template #form>
             <Field class="col-span-6 sm:col-span-4">
-                <FieldLabel for="current_password">Current Password</FieldLabel>
+                <FieldLabel for="current_password">{{ $t('Current Password') }}</FieldLabel>
                 <TextInput
                     id="current_password"
                     ref="currentPasswordInput"
@@ -70,7 +76,7 @@ const updatePassword = () => {
             </Field>
 
             <Field class="col-span-6 sm:col-span-4">
-                <FieldLabel for="password">New Password</FieldLabel>
+                <FieldLabel for="password">{{ $t('New Password') }}</FieldLabel>
                 <TextInput
                     id="password"
                     ref="passwordInput"
@@ -82,7 +88,7 @@ const updatePassword = () => {
             </Field>
 
             <Field class="col-span-6 sm:col-span-4">
-                <FieldLabel for="password_confirmation">Confirm Password</FieldLabel>
+                <FieldLabel for="password_confirmation">{{ $t('Confirm Password') }}</FieldLabel>
                 <TextInput
                     id="password_confirmation"
                     v-model="form.password_confirmation"
@@ -96,10 +102,12 @@ const updatePassword = () => {
         </template>
 
         <template #actions>
-            <ActionMessage :on="form.recentlySuccessful" class="me-3"> Saved. </ActionMessage>
+            <ActionMessage :on="form.recentlySuccessful" class="me-3">
+                {{ $t('Saved.') }}
+            </ActionMessage>
 
             <PrimaryButton :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
-                Save
+                {{ $t('Save') }}
             </PrimaryButton>
         </template>
     </FormSection>

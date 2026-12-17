@@ -174,7 +174,7 @@ const typeProxy = computed({
     <DialogModal closeable :show="show" @close="show = false" @submit="submit">
         <template #title>
             <div class="flex space-x-2">
-                <span> Edit time entry </span>
+                <span> {{ $t('Edit time entry') }} </span>
             </div>
         </template>
 
@@ -186,7 +186,7 @@ const typeProxy = computed({
                             id="description"
                             ref="description"
                             v-model="editableTimeEntry.description"
-                            placeholder="What did you work on?"
+                            :placeholder="$t('What did you work on?')"
                             type="text"
                             class="mt-1 block w-full"
                             @keydown.enter="submit" />
@@ -221,8 +221,8 @@ const typeProxy = computed({
                                 </SelectValue>
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="work">Work time</SelectItem>
-                                <SelectItem value="break">Break</SelectItem>
+                                <SelectItem value="work">{{ $t('Work time') }}</SelectItem>
+                                <SelectItem value="break">{{ $t('Break') }}</SelectItem>
                             </SelectContent>
                         </Select>
                         <TagDropdown
@@ -252,17 +252,17 @@ const typeProxy = computed({
                                 </SelectValue>
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="true" :disabled="billableOptionLocked"
-                                    >Billable</SelectItem
-                                >
-                                <SelectItem value="false">Non Billable</SelectItem>
+                                <SelectItem value="true" :disabled="billableOptionLocked">{{
+                                    $t('Billable')
+                                }}</SelectItem>
+                                <SelectItem value="false">{{ $t('Non Billable') }}</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 pt-4">
                     <Field class="col-span-2 sm:col-span-3">
-                        <FieldLabel>Duration</FieldLabel>
+                        <FieldLabel>{{ $t('Duration') }}</FieldLabel>
                         <div class="space-y-2 flex flex-col">
                             <DurationHumanInput
                                 v-model:start="localStart"
@@ -272,14 +272,14 @@ const typeProxy = computed({
                                 <InformationCircleIcon
                                     class="w-4 shrink-0 text-text-quaternary"></InformationCircleIcon>
                                 <span class="text-text-secondary text-xs">
-                                    You can type natural language like
+                                    {{ $t('You can type natural language like') }}
                                     <span class="font-semibold"> 2h 30m</span>
                                 </span>
                             </div>
                         </div>
                     </Field>
                     <Field>
-                        <FieldLabel>Start</FieldLabel>
+                        <FieldLabel>{{ $t('Start') }}</FieldLabel>
                         <div class="flex flex-col gap-2">
                             <TimePickerSimple
                                 v-model="localStart"
@@ -291,7 +291,7 @@ const typeProxy = computed({
                         </div>
                     </Field>
                     <Field>
-                        <FieldLabel>End</FieldLabel>
+                        <FieldLabel>{{ $t('End') }}</FieldLabel>
                         <div class="flex flex-col gap-2">
                             <TimePickerSimple v-model="localEnd" class="w-full"></TimePickerSimple>
                             <DatePicker v-model="localEnd" class="w-full" tabindex="1"></DatePicker>
@@ -310,7 +310,9 @@ const typeProxy = computed({
                     {{ deleting ? 'Deleting...' : 'Delete' }}
                 </SecondaryButton>
                 <div class="flex space-x-3">
-                    <SecondaryButton tabindex="2" @click="show = false"> Cancel</SecondaryButton>
+                    <SecondaryButton tabindex="2" @click="show = false">
+                        {{ $t('Cancel') }}</SecondaryButton
+                    >
                     <PrimaryButton
                         tabindex="2"
                         :class="{ 'opacity-25': saving }"

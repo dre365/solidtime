@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { trans } from 'laravel-vue-i18n';
 import { Popover, PopoverContent, PopoverTrigger, Button } from '..';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '..';
 import { Field, FieldLabel } from '../field';
@@ -84,7 +85,7 @@ function onGroupActivityChange(value: string) {
 }
 
 const viewOptions = [
-    { value: 'timeGridWeek', label: 'Week' },
+    { value: 'timeGridWeek', label: trans('Week') },
     { value: 'timeGridDay', label: 'Day' },
 ];
 
@@ -94,7 +95,7 @@ const groupActivityOptions = [
 ];
 
 const eventTimeDisplayOptions: { value: EventTimeDisplay; label: string }[] = [
-    { value: 'duration', label: 'Duration' },
+    { value: 'duration', label: trans('Duration') },
     { value: 'range', label: 'Start - end time' },
 ];
 
@@ -134,21 +135,25 @@ const hourOptions = Array.from({ length: 25 }, (_, i) => ({
 <template>
     <Popover>
         <PopoverTrigger as-child>
-            <Button variant="ghost" size="sm" aria-label="Calendar settings" class="h-8 w-8 p-0">
+            <Button
+                variant="ghost"
+                size="sm"
+                :aria-label="$t('Calendar settings')"
+                class="h-8 w-8 p-0">
                 <Settings class="h-4 w-4 text-muted-foreground" />
             </Button>
         </PopoverTrigger>
         <PopoverContent align="end" class="w-80 p-4">
             <div class="space-y-4">
-                <div class="text-sm font-semibold">Calendar Settings</div>
+                <div class="text-sm font-semibold">{{ $t('Calendar Settings') }}</div>
 
                 <Field>
-                    <FieldLabel for="calendar-view">View</FieldLabel>
+                    <FieldLabel for="calendar-view">{{ $t('View') }}</FieldLabel>
                     <Select
                         :model-value="activeView"
                         @update:model-value="(v) => emit('change-view', v as string)">
                         <SelectTrigger id="calendar-view" size="sm" class="w-full">
-                            <SelectValue placeholder="View" />
+                            <SelectValue :placeholder="$t('View')" />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem
@@ -162,12 +167,12 @@ const hourOptions = Array.from({ length: 25 }, (_, i) => ({
                 </Field>
 
                 <Field>
-                    <FieldLabel for="calendar-snap">Snap Interval</FieldLabel>
+                    <FieldLabel for="calendar-snap">{{ $t('Snap Interval') }}</FieldLabel>
                     <Select
                         :model-value="snapMinutes"
                         @update:model-value="(v) => onSnapChange(v as string)">
                         <SelectTrigger id="calendar-snap" size="sm" class="w-full">
-                            <SelectValue placeholder="Snap interval" />
+                            <SelectValue :placeholder="$t('Snap interval')" />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem
@@ -182,12 +187,12 @@ const hourOptions = Array.from({ length: 25 }, (_, i) => ({
 
                 <div class="grid grid-cols-2 gap-3">
                     <Field>
-                        <FieldLabel for="calendar-start-hour">Start Time</FieldLabel>
+                        <FieldLabel for="calendar-start-hour">{{ $t('Start Time') }}</FieldLabel>
                         <Select
                             :model-value="startHour"
                             @update:model-value="(v) => onStartHourChange(v as string)">
                             <SelectTrigger id="calendar-start-hour" size="sm" class="w-full">
-                                <SelectValue placeholder="Start time" />
+                                <SelectValue :placeholder="$t('Start time')" />
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem
@@ -201,12 +206,12 @@ const hourOptions = Array.from({ length: 25 }, (_, i) => ({
                     </Field>
 
                     <Field>
-                        <FieldLabel for="calendar-end-hour">End Time</FieldLabel>
+                        <FieldLabel for="calendar-end-hour">{{ $t('End Time') }}</FieldLabel>
                         <Select
                             :model-value="endHour"
                             @update:model-value="(v) => onEndHourChange(v as string)">
                             <SelectTrigger id="calendar-end-hour" size="sm" class="w-full">
-                                <SelectValue placeholder="End time" />
+                                <SelectValue :placeholder="$t('End time')" />
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem
@@ -221,12 +226,12 @@ const hourOptions = Array.from({ length: 25 }, (_, i) => ({
                 </div>
 
                 <Field>
-                    <FieldLabel for="calendar-scale">Grid Scale</FieldLabel>
+                    <FieldLabel for="calendar-scale">{{ $t('Grid Scale') }}</FieldLabel>
                     <Select
                         :model-value="slotMinutes"
                         @update:model-value="(v) => onSlotChange(v as string)">
                         <SelectTrigger id="calendar-scale" size="sm" class="w-full">
-                            <SelectValue placeholder="Grid scale" />
+                            <SelectValue :placeholder="$t('Grid scale')" />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem
@@ -240,14 +245,14 @@ const hourOptions = Array.from({ length: 25 }, (_, i) => ({
                 </Field>
 
                 <Field>
-                    <FieldLabel for="calendar-event-time">Time Entry Shows</FieldLabel>
+                    <FieldLabel for="calendar-event-time">{{ $t('Time Entry Shows') }}</FieldLabel>
                     <Select
                         :model-value="eventTimeDisplay"
                         @update:model-value="
                             (v) => onEventTimeDisplayChange(v as EventTimeDisplay)
                         ">
                         <SelectTrigger id="calendar-event-time" size="sm" class="w-full">
-                            <SelectValue placeholder="Time entry shows" />
+                            <SelectValue :placeholder="$t('Time entry shows')" />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem
@@ -261,12 +266,12 @@ const hourOptions = Array.from({ length: 25 }, (_, i) => ({
                 </Field>
 
                 <Field>
-                    <FieldLabel for="calendar-group-activity">Activity</FieldLabel>
+                    <FieldLabel for="calendar-group-activity">{{ $t('Activity') }}</FieldLabel>
                     <Select
                         :model-value="groupActivity"
                         @update:model-value="(v) => onGroupActivityChange(v as string)">
                         <SelectTrigger id="calendar-group-activity" size="sm" class="w-full">
-                            <SelectValue placeholder="Activity" />
+                            <SelectValue :placeholder="$t('Activity')" />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem

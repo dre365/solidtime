@@ -24,7 +24,7 @@ const createReportMutation = useMutation({
     mutationFn: async (report: CreateReportBody) => {
         const organizationId = getCurrentOrganizationId();
         if (organizationId === null) {
-            throw new Error('No current organization id - create report');
+            throw new Error(trans('No current organization id - create report'));
         }
         return await api.createReport(report, {
             params: {

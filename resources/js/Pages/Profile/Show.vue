@@ -70,14 +70,21 @@ const confirmsWithPassword = computed(() => user.value?.confirms_with_password ?
                 <!-- Without a password the user may sign in with (e.g. SSO), neither form can be used. -->
                 <div v-else-if="user">
                     <ActionSection class="mt-10 sm:mt-0">
-                        <template #title> Password and Two Factor Authentication </template>
-                        <template #description> How you sign in to your account. </template>
+                        <template #title>
+                            {{ $t('Password and Two Factor Authentication') }}
+                        </template>
+                        <template #description>
+                            {{ $t('How you sign in to your account.') }}
+                        </template>
                         <template #content>
                             <div
                                 class="max-w-xl text-sm text-text-secondary"
                                 data-testid="sign_in_managed_externally">
-                                You sign in through your identity provider. Your password and two
-                                factor authentication are managed there.
+                                {{
+                                    $t(
+                                        'You sign in through your identity provider. Your password and two factor authentication are managed there.'
+                                    )
+                                }}
                             </div>
                         </template>
                     </ActionSection>

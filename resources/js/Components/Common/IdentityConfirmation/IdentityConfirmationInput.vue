@@ -26,7 +26,7 @@ defineExpose({ focus: () => passwordInput.value?.focus() });
             v-model="password"
             type="password"
             class="block w-3/4"
-            placeholder="Password"
+            :placeholder="$t('Password')"
             autocomplete="current-password"
             @keyup.enter="emit('submit')" />
 
@@ -34,7 +34,11 @@ defineExpose({ focus: () => passwordInput.value?.focus() });
     </Field>
 
     <div v-else class="mt-4 text-sm">
-        <p>Your account has no password to confirm this with. Contact your administrator.</p>
+        <p>
+            {{
+                $t('Your account has no password to confirm this with. Contact your administrator.')
+            }}
+        </p>
 
         <FieldError v-if="error" class="mt-2">{{ error }}</FieldError>
     </div>

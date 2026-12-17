@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { trans } from 'laravel-vue-i18n';
 import { ref, reactive, nextTick } from 'vue';
 import DialogModal from '@/packages/ui/src/DialogModal.vue';
 import { Field, FieldError } from '@/packages/ui/src/field';
@@ -12,7 +13,7 @@ const emit = defineEmits(['confirmed']);
 defineProps({
     title: {
         type: String,
-        default: 'Confirm Password',
+        default: trans('Confirm Password'),
     },
     content: {
         type: String,
@@ -20,7 +21,7 @@ defineProps({
     },
     button: {
         type: String,
-        default: 'Confirm',
+        default: trans('Confirm'),
     },
 });
 

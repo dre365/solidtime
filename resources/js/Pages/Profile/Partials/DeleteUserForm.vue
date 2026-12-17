@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { trans } from 'laravel-vue-i18n';
 import { ref } from 'vue';
 import ActionSection from '@/Components/ActionSection.vue';
 import IdentityConfirmationInput from '@/Components/Common/IdentityConfirmation/IdentityConfirmationInput.vue';
@@ -40,7 +41,8 @@ async function deleteUser() {
             const response = error.response as
                 { status?: number; data?: { errors?: { password?: string[] } } } | undefined;
             if (response?.status === 422) {
-                passwordError.value = response.data?.errors?.password?.[0] ?? 'Invalid password.';
+                passwordError.value =
+                    response.data?.errors?.password?.[0] ?? trans('Invalid password.');
             }
         }
         processing.value = false;
@@ -57,31 +59,41 @@ function closeModal() {
 
 <template>
     <ActionSection>
-        <template #title> Delete Account </template>
+        <template #title> {{ $t('Delete Account') }} </template>
 
-        <template #description> Permanently delete your account. </template>
+        <template #description> {{ $t('Permanently delete your account.') }} </template>
 
         <template #content>
             <div class="max-w-xl text-sm text-text-secondary">
-                Once your account is deleted, all of its resources and data will be permanently
-                deleted. Before deleting your account, please download any data or information that
-                you wish to retain.
+                {{
+                    $t(
+                        'Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.'
+                    )
+                }}
             </div>
 
             <div class="mt-5">
-                <DangerButton @click="confirmUserDeletion"> Delete Account </DangerButton>
+                <DangerButton @click="confirmUserDeletion">
+                    {{ $t('Delete Account') }}
+                </DangerButton>
             </div>
 
             <!-- Delete Account Confirmation Modal -->
             <DialogModal :show="confirmingUserDeletion" @close="closeModal">
-                <template #title> Delete Account </template>
+                <template #title> {{ $t('Delete Account') }} </template>
 
                 <template #content>
-                    Are you sure you want to delete your account? Once your account is deleted, all
-                    of its resources and data will be permanently deleted.
+                    {{
+                        $t(
+                            'Are you sure you want to delete your account? Once your account is deleted, all of its resources and data will be permanently deleted.'
+                        )
+                    }}
                     <template v-if="confirmsWithPassword">
-                        Please enter your password to confirm you would like to permanently delete
-                        your account.
+                        {{
+                            $t(
+                                'Please enter your password to confirm you would like to permanently delete your account.'
+                            )
+                        }}
                     </template>
 
                     <IdentityConfirmationInput
@@ -93,14 +105,14 @@ function closeModal() {
                 </template>
 
                 <template #footer>
-                    <SecondaryButton @click="closeModal"> Cancel </SecondaryButton>
+                    <SecondaryButton @click="closeModal"> {{ $t('Cancel') }} </SecondaryButton>
 
                     <DangerButton
                         class="ms-3"
                         :class="{ 'opacity-25': processing || !confirmsWithPassword }"
                         :disabled="processing || !confirmsWithPassword"
                         @click="deleteUser">
-                        Delete Account
+                        {{ $t('Delete Account') }}
                     </DangerButton>
                 </template>
             </DialogModal>

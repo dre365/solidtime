@@ -1,3 +1,4 @@
+import { trans } from 'laravel-vue-i18n';
 import { useQuery, useQueryClient } from '@tanstack/vue-query';
 import { api } from '@/packages/api/src';
 import { getCurrentOrganizationId } from '@/utils/useUser';
@@ -21,7 +22,7 @@ export function useMembersQuery(options: { enabled?: () => boolean } = {}) {
         queryKey: computed(() => ['members', getCurrentOrganizationId()]),
         queryFn: async () => {
             const organizationId = getCurrentOrganizationId();
-            if (!organizationId) throw new Error('No organization');
+            if (!organizationId) throw new Error(trans('No organization'));
             const data = await fetchAllMembers(organizationId);
             return { data };
         },

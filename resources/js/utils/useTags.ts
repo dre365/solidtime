@@ -51,7 +51,7 @@ export const useTagsStore = defineStore('tags', () => {
                 return response.data;
             }
         } else {
-            throw new Error('Failed to create tag because organization ID is missing.');
+            throw new Error(trans('Failed to create tag because organization ID is missing.'));
         }
     }
 

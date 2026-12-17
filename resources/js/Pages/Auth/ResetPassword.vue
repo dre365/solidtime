@@ -75,13 +75,18 @@ const submit = () => {
 
             <div class="mt-6 space-y-3 text-sm text-text-secondary">
                 <p>
-                    Resetting your password logs you out of all browser sessions. The desktop app
-                    and your API tokens stay signed in.
+                    {{
+                        $t(
+                            'Resetting your password logs you out of all browser sessions. The desktop app and your API tokens stay signed in.'
+                        )
+                    }}
                 </p>
                 <p>
-                    If you are resetting your password because you think your account was
-                    compromised, also log out your apps under "Sessions" in your profile and revoke
-                    your API tokens.
+                    {{
+                        $t(
+                            'If you are resetting your password because you think your account was compromised, also log out your apps under "Sessions" in your profile and revoke your API tokens.'
+                        )
+                    }}
                 </p>
             </div>
 

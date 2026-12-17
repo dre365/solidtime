@@ -1,3 +1,4 @@
+import { trans } from 'laravel-vue-i18n';
 import { computed, type ComputedRef } from 'vue';
 import type { Dayjs } from 'dayjs';
 import type { ActivityPeriod, WindowActivityInPeriod } from './activityTypes';
@@ -19,7 +20,7 @@ export function useActivityBoxes(params: {
         const periodEnd = getLocalizedDayJs(box.period.end);
         const startText = periodStart.format('HH:mm');
         const endText = periodEnd.format('HH:mm');
-        const status = box.isIdle ? 'Idling' : 'Active';
+        const status = box.isIdle ? trans('Idling') : 'Active';
         return `${status} (${startText} - ${endText})`;
     }
 
