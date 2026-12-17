@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { projectLabel, projectMatchesSearch } from '@/packages/ui/src/utils/project';
 import { computed, nextTick, ref, watch } from 'vue';
 import { useProjectsQuery } from '@/utils/useProjectsQuery';
 import Dropdown from '@/packages/ui/src/Input/Dropdown.vue';
@@ -51,7 +52,7 @@ const sortedProjects = computed(() => {
 
 const shownProjects = computed(() => {
     return sortedProjects.value.filter((project) => {
-        return project.name.toLowerCase().includes(searchValue.value?.toLowerCase()?.trim() || '');
+        return projectMatchesSearch(project, searchValue.value ?? '');
     });
 });
 
@@ -88,7 +89,7 @@ function isProjectSelected(project: Project) {
 }
 
 const selectedProjectName = computed(() => {
-    return currentProject.value?.name || trans('No Project');
+    return currentProject.value ? projectLabel(currentProject.value) : trans('No Project');
 });
 
 const selectedProjectColor = computed(() => {
@@ -147,7 +148,7 @@ function updateValue(project: Project) {
                                         <span
                                             :style="{ backgroundColor: project.color }"
                                             class="w-3 h-3 rounded-full shrink-0"></span>
-                                        <span class="truncate">{{ project.name }}</span>
+                                        <span class="truncate">{{ projectLabel(project) }}</span>
                                     </span>
                                     <span
                                         v-if="isProjectSelected(project)"

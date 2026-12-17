@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { projectLabel } from '@/packages/ui/src/utils/project';
 import MultiselectDropdown from '@/packages/ui/src/Input/MultiselectDropdown.vue';
 import { useProjectsQuery } from '@/utils/useProjectsQuery';
 import type { Project } from '@/packages/api/src';
@@ -10,7 +11,7 @@ function getKeyFromItem(item: Project) {
 }
 
 function getNameForItem(item: Project) {
-    return item.name;
+    return projectLabel(item);
 }
 
 const emit = defineEmits<{

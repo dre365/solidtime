@@ -327,11 +327,11 @@ class TimeEntryAggregationService
         } elseif ($type === TimeEntryAggregationType::Project) {
             $projects = Project::query()
                 ->whereIn('id', $keys)
-                ->select('id', 'name', 'color')
+                ->select('id', 'name', 'number', 'color')
                 ->get();
             foreach ($projects as $project) {
                 $descriptorMap[$project->id] = [
-                    'description' => $project->name,
+                    'description' => $project->number !== null ? $project->number.' · '.$project->name : $project->name,
                     'color' => $project->color,
                 ];
             }

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { projectLabel } from '@/packages/ui/src/utils/project';
 import UpgradeLockedBadge from '@/packages/ui/src/UpgradeLockedBadge.vue';
 import { canUseBillableRates } from '@/utils/billing';
 import MainContainer from '@/packages/ui/src/MainContainer.vue';
@@ -118,7 +119,7 @@ const billableRatesLocked = computed(() => !canUseBillableRates());
                                         boxShadow: `var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) ${project?.color}30`,
                                     }"
                                     class="w-3 h-3 rounded-full"></div>
-                                <span>{{ project?.name }}</span>
+                                <span>{{ project ? projectLabel(project) : '' }}</span>
                             </div>
                         </div>
                     </li>

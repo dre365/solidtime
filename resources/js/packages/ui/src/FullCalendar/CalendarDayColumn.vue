@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { projectLabel } from '@/packages/ui/src/utils/project';
 import { computed } from 'vue';
 import FullCalendarEventContent from './FullCalendarEventContent.vue';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '..';
@@ -352,7 +353,9 @@ const emit = defineEmits<{
                 <div class="px-1 py-0.5 h-full overflow-hidden">
                     <FullCalendarEventContent
                         :title="dayEvent.event.title"
-                        :project-name="dayEvent.event.project?.name"
+                        :project-name="
+                            dayEvent.event.project ? projectLabel(dayEvent.event.project) : null
+                        "
                         :task-name="dayEvent.event.task?.name"
                         :client-name="dayEvent.event.client?.name"
                         :is-break="dayEvent.event.isBreak"

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { projectLabel } from '@/packages/ui/src/utils/project';
 import ProjectBadge from '@/packages/ui/src/Project/ProjectBadge.vue';
 import TimeTrackerStartStop from '@/packages/ui/src/TimeTrackerStartStop.vue';
 import { useProjectsQuery } from '@/utils/useProjectsQuery';
@@ -54,7 +55,7 @@ async function startTaskTimer() {
             <ProjectBadge size="base" class="min-w-0 max-w-full" :color="project?.color">
                 <div class="flex items-center lg:space-x-0.5 min-w-0">
                     <span class="whitespace-nowrap">
-                        {{ project?.name ?? $t('No Project') }}
+                        {{ project ? projectLabel(project) : $t('No Project') }}
                     </span>
                     <ChevronRightIcon
                         v-if="task"

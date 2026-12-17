@@ -999,6 +999,36 @@ class TimeEntryAggregationServiceTest extends TestCaseWithDatabase
         ], $result);
     }
 
+    public function test_aggregated_time_entries_with_descriptions_prefixes_the_project_number(): void
+    {
+        // Arrange
+        $projectWithNumber = Project::factory()->create(['number' => 'P-1']);
+        $projectWithoutNumber = Project::factory()->create();
+        TimeEntry::factory()->startWithDuration(now(), 10)->forProject($projectWithNumber)->create();
+        TimeEntry::factory()->startWithDuration(now(), 10)->forProject($projectWithoutNumber)->create();
+        $query = TimeEntry::query();
+
+        // Act
+        $result = $this->service->getAggregatedTimeEntriesWithDescriptions(
+            $query,
+            TimeEntryAggregationType::Project,
+            null,
+            'Europe/Vienna',
+            Weekday::Monday,
+            false,
+            null,
+            null,
+            true,
+            null,
+            null,
+        );
+
+        // Assert
+        $descriptions = collect($result['grouped_data'])->pluck('description', 'key');
+        $this->assertSame('P-1 · '.$projectWithNumber->name, $descriptions[$projectWithNumber->getKey()]);
+        $this->assertSame($projectWithoutNumber->name, $descriptions[$projectWithoutNumber->getKey()]);
+    }
+
     public function test_aggregated_time_entries_with_descriptions_by_client_and_project(): void
     {
         // Arrange

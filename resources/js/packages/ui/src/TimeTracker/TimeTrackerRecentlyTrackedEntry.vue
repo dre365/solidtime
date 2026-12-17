@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { projectLabel } from '@/packages/ui/src/utils/project';
 import { ProjectBadge } from '@/packages/ui/src';
 import type { TimeEntry } from '@/packages/api/src';
 import { twMerge } from 'tailwind-merge';
@@ -43,11 +44,11 @@ const task = computed(() => {
         <ProjectBadge
             ref="projectDropdownTrigger"
             :color="project?.color"
-            :name="project?.name"
+            :name="project ? projectLabel(project) : undefined"
             class="shrink min-w-0 max-w-[50%]">
             <div v-if="project" class="flex items-center lg:space-x-1 min-w-0">
                 <span class="text-xs whitespace-nowrap shrink-0">
-                    {{ project?.name }}
+                    {{ project ? projectLabel(project) : '' }}
                 </span>
                 <ChevronRightIcon
                     v-if="task"

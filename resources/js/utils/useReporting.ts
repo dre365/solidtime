@@ -1,3 +1,4 @@
+import { projectLabel } from '@/packages/ui/src/utils/project';
 import { trans } from 'laravel-vue-i18n';
 import { defineStore } from 'pinia';
 import { type Component } from 'vue';
@@ -69,7 +70,8 @@ export const useReportingStore = defineStore('reporting', () => {
         }
 
         if (type === 'project') {
-            return projects.value.find((project) => project.id === key)?.name;
+            const project = projects.value.find((project) => project.id === key);
+            return project ? projectLabel(project) : undefined;
         }
         if (type === 'user') {
             if (getCurrentRole() === 'employee') {

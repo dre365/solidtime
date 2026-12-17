@@ -521,7 +521,7 @@ const selectedProjectName = computed(() => {
     if (project.value === '') {
         return trans('No Project');
     }
-    return currentProject.value?.name;
+    return currentProject.value ? projectLabel(currentProject.value) : undefined;
 });
 
 const selectedProjectColor = computed(() => {

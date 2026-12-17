@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { projectLabel } from '@/packages/ui/src/utils/project';
 import { computed, inject, nextTick, ref, watch, type ComputedRef } from 'vue';
 import { CheckIcon, XMarkIcon } from '@heroicons/vue/20/solid';
 import type {
@@ -84,7 +85,7 @@ function withEdits(suggestion: CalendarSuggestion): CalendarSuggestion {
     const merged = { ...suggestion, ...edit };
     if ('projectId' in edit) {
         const project = props.projects.find((candidate) => candidate.id === edit.projectId);
-        merged.projectName = project?.name ?? null;
+        merged.projectName = project ? projectLabel(project) : null;
         merged.projectColor = project?.color ?? null;
     }
     return merged;
