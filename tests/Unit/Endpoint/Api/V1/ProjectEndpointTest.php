@@ -496,6 +496,101 @@ class ProjectEndpointTest extends ApiEndpointTestAbstract
         ]);
     }
 
+    public function test_store_endpoint_stores_the_trimmed_project_number(): void
+    {
+        // Arrange
+        $data = $this->createUserWithPermission([
+            'projects:create',
+        ]);
+        Passport::actingAs($data->user);
+
+        // Act
+        $response = $this->postJson(route('api.v1.projects.store', [$data->organization->getKey()]), [
+            'name' => 'Website',
+            'color' => '#ef5350',
+            'client_id' => null,
+            'is_billable' => false,
+            'number' => '  NI.000011.10.0036.002  ',
+        ]);
+
+        // Assert
+        $response->assertStatus(201);
+        $response->assertJsonPath('data.number', 'NI.000011.10.0036.002');
+        $this->assertDatabaseHas(Project::class, [
+            'name' => 'Website',
+            'number' => 'NI.000011.10.0036.002',
+            'organization_id' => $data->organization->getKey(),
+        ]);
+    }
+
+    public function test_store_endpoint_stores_an_empty_project_number_as_null(): void
+    {
+        // Arrange
+        $data = $this->createUserWithPermission([
+            'projects:create',
+        ]);
+        Passport::actingAs($data->user);
+
+        // Act
+        $response = $this->postJson(route('api.v1.projects.store', [$data->organization->getKey()]), [
+            'name' => 'Website',
+            'color' => '#ef5350',
+            'client_id' => null,
+            'is_billable' => false,
+            'number' => '   ',
+        ]);
+
+        // Assert
+        $response->assertStatus(201);
+        $response->assertJsonPath('data.number', null);
+    }
+
+    public function test_store_endpoint_fails_if_the_project_number_already_exists_in_the_organization(): void
+    {
+        // Arrange
+        $data = $this->createUserWithPermission([
+            'projects:create',
+        ]);
+        Project::factory()->forOrganization($data->organization)->create(['number' => 'P-1']);
+        Passport::actingAs($data->user);
+
+        // Act
+        $response = $this->postJson(route('api.v1.projects.store', [$data->organization->getKey()]), [
+            'name' => 'Website',
+            'color' => '#ef5350',
+            'client_id' => null,
+            'is_billable' => false,
+            'number' => 'P-1',
+        ]);
+
+        // Assert
+        $response->assertStatus(422);
+        $response->assertJsonValidationErrors(['number' => 'A project with the same number already exists in the organization.']);
+    }
+
+    public function test_store_endpoint_allows_the_same_project_number_in_another_organization(): void
+    {
+        // Arrange
+        $data = $this->createUserWithPermission([
+            'projects:create',
+        ]);
+        Project::factory()->create(['number' => 'P-1']);
+        Passport::actingAs($data->user);
+
+        // Act
+        $response = $this->postJson(route('api.v1.projects.store', [$data->organization->getKey()]), [
+            'name' => 'Website',
+            'color' => '#ef5350',
+            'client_id' => null,
+            'is_billable' => false,
+            'number' => 'P-1',
+        ]);
+
+        // Assert
+        $response->assertStatus(201);
+        $response->assertJsonPath('data.number', 'P-1');
+    }
+
     public function test_store_endpoint_ignores_estimated_time_if_pro_features_are_disabled(): void
     {
         // Arrange
@@ -1181,6 +1276,101 @@ class ProjectEndpointTest extends ApiEndpointTestAbstract
         $this->assertSame($projectFake->color, $project->color);
         $this->assertSame($client->getKey(), $project->client_id);
         $this->assertFalse($project->is_archived);
+    }
+
+    public function test_update_endpoint_changes_and_removes_the_project_number(): void
+    {
+        // Arrange
+        $data = $this->createUserWithPermission([
+            'projects:update',
+        ]);
+        $project = Project::factory()->forOrganization($data->organization)->create(['number' => 'P-1']);
+        $this->assertBillableRateServiceIsUnused();
+        Passport::actingAs($data->user);
+
+        // Act
+        $response = $this->putJson(route('api.v1.projects.update', [$data->organization->getKey(), $project->getKey()]), [
+            'name' => $project->name,
+            'color' => $project->color,
+            'is_billable' => $project->is_billable,
+            'client_id' => $project->client_id,
+            'number' => 'P-2',
+        ]);
+
+        // Assert
+        $response->assertStatus(200);
+        $response->assertJsonPath('data.number', 'P-2');
+        $this->assertSame('P-2', $project->refresh()->number);
+
+        // Act
+        $response = $this->putJson(route('api.v1.projects.update', [$data->organization->getKey(), $project->getKey()]), [
+            'name' => $project->name,
+            'color' => $project->color,
+            'is_billable' => $project->is_billable,
+            'client_id' => $project->client_id,
+            'number' => null,
+        ]);
+
+        // Assert
+        $response->assertStatus(200);
+        $this->assertNull($project->refresh()->number);
+    }
+
+    public function test_update_endpoint_keeps_the_project_number_if_it_is_not_sent(): void
+    {
+        // Arrange
+        $data = $this->createUserWithPermission([
+            'projects:update',
+        ]);
+        $project = Project::factory()->forOrganization($data->organization)->create(['number' => 'P-1']);
+        $this->assertBillableRateServiceIsUnused();
+        Passport::actingAs($data->user);
+
+        // Act
+        $response = $this->putJson(route('api.v1.projects.update', [$data->organization->getKey(), $project->getKey()]), [
+            'name' => $project->name,
+            'color' => $project->color,
+            'is_billable' => $project->is_billable,
+            'client_id' => $project->client_id,
+        ]);
+
+        // Assert
+        $response->assertStatus(200);
+        $this->assertSame('P-1', $project->refresh()->number);
+    }
+
+    public function test_update_endpoint_allows_keeping_the_own_project_number_but_not_taking_another_one(): void
+    {
+        // Arrange
+        $data = $this->createUserWithPermission([
+            'projects:update',
+        ]);
+        $project = Project::factory()->forOrganization($data->organization)->create(['number' => 'P-1']);
+        Project::factory()->forOrganization($data->organization)->create(['number' => 'P-2']);
+        $this->assertBillableRateServiceIsUnused();
+        Passport::actingAs($data->user);
+
+        // Act
+        $keepResponse = $this->putJson(route('api.v1.projects.update', [$data->organization->getKey(), $project->getKey()]), [
+            'name' => $project->name,
+            'color' => $project->color,
+            'is_billable' => $project->is_billable,
+            'client_id' => $project->client_id,
+            'number' => 'P-1',
+        ]);
+        $takeResponse = $this->putJson(route('api.v1.projects.update', [$data->organization->getKey(), $project->getKey()]), [
+            'name' => $project->name,
+            'color' => $project->color,
+            'is_billable' => $project->is_billable,
+            'client_id' => $project->client_id,
+            'number' => 'P-2',
+        ]);
+
+        // Assert
+        $keepResponse->assertStatus(200);
+        $takeResponse->assertStatus(422);
+        $takeResponse->assertJsonValidationErrors('number');
+        $this->assertSame('P-1', $project->refresh()->number);
     }
 
     public function test_update_endpoint_can_make_a_private_project_public(): void
