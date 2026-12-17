@@ -214,7 +214,7 @@ function showsControls(suggestion: CalendarSuggestion) {
                                         : 'text-text-tertiary'
                                 "
                                 data-testid="suggestions_modal_description_text">
-                                {{ suggestion.description || 'No description' }}
+                                {{ suggestion.description || $t('No description') }}
                             </span>
                             <span
                                 v-if="suggestion.projectName"

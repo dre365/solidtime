@@ -129,7 +129,7 @@ function toggleArchived() {
             </ContextMenuItem>
             <ContextMenuItem v-if="canEdit" class="space-x-3" @select="toggleArchived()">
                 <ArchiveBoxIcon class="w-4 h-4 text-icon-default" />
-                <span>{{ goal.is_archived ? 'Unarchive' : 'Archive' }}</span>
+                <span>{{ goal.is_archived ? $t('Unarchive') : $t('Archive') }}</span>
             </ContextMenuItem>
             <ContextMenuSeparator v-if="canDelete" />
             <ContextMenuItem

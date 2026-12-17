@@ -236,7 +236,7 @@ const emit = defineEmits<{
                                 <!-- Laid out like a time entry: description first, project below -->
                                 <div class="suggestion-title flex items-center gap-1 min-w-0">
                                     <span class="truncate font-medium text-foreground">
-                                        {{ sbox.suggestion.description || 'No description' }}
+                                        {{ sbox.suggestion.description || $t('No description') }}
                                     </span>
                                 </div>
                                 <div

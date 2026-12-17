@@ -46,12 +46,12 @@ export interface ImportSource {
 
 const TOGGL_DATA_EXPORT_LINK = {
     href: 'https://track.toggl.com/settings/export',
-    label: 'Open Toggl data export',
+    label: trans('Open Toggl data export'),
 };
 
 const CLOCKIFY_PREFERENCES_LINK = {
     href: 'https://app.clockify.me/user/preferences',
-    label: 'Open Clockify preferences',
+    label: trans('Open Clockify preferences'),
 };
 
 /**

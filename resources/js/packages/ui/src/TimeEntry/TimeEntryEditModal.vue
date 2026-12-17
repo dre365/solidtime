@@ -217,7 +217,7 @@ const typeProxy = computed({
                                     <Coffee
                                         class="h-4 w-4"
                                         :class="isBreak ? 'text-amber-500' : 'text-icon-default'" />
-                                    <span>{{ isBreak ? 'Break' : 'Work time' }}</span>
+                                    <span>{{ isBreak ? $t('Break') : $t('Work time') }}</span>
                                 </SelectValue>
                             </SelectTrigger>
                             <SelectContent>
@@ -247,7 +247,7 @@ const typeProxy = computed({
                                 <SelectValue class="flex items-center gap-2">
                                     <BillableIcon class="h-4 text-icon-default" />
                                     <span>{{
-                                        editableTimeEntry.billable ? 'Billable' : 'Non-Billable'
+                                        editableTimeEntry.billable ? $t('Billable') : 'Non-Billable'
                                     }}</span>
                                 </SelectValue>
                             </SelectTrigger>
@@ -307,7 +307,7 @@ const typeProxy = computed({
                     class="bg-red-600 hover:bg-red-700 text-white border-red-600 hover:border-red-700"
                     :disabled="deleting || saving"
                     @click="deleteEntry">
-                    {{ deleting ? 'Deleting...' : 'Delete' }}
+                    {{ deleting ? 'Deleting...' : $t('Delete') }}
                 </SecondaryButton>
                 <div class="flex space-x-3">
                     <SecondaryButton tabindex="2" @click="show = false">
@@ -318,7 +318,7 @@ const typeProxy = computed({
                         :class="{ 'opacity-25': saving }"
                         :disabled="saving || deleting"
                         @click="submit">
-                        {{ saving ? 'Updating...' : 'Update Time Entry' }}
+                        {{ saving ? 'Updating...' : $t('Update Time Entry') }}
                     </PrimaryButton>
                 </div>
             </div>

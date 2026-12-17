@@ -53,13 +53,15 @@ const props = defineProps<{
             <DropdownMenuItem
                 v-if="props.canEdit"
                 :aria-label="
-                    (props.goal.is_archived ? 'Unarchive' : 'Archive') + ' Goal ' + props.goal.name
+                    (props.goal.is_archived ? $t('Unarchive') : $t('Archive')) +
+                    ' Goal ' +
+                    props.goal.name
                 "
                 data-testid="goal_archive"
                 class="flex items-center space-x-3 cursor-pointer"
                 @click="emit('archive')">
                 <ArchiveBoxIcon class="w-5 text-icon-active" />
-                <span>{{ props.goal.is_archived ? 'Unarchive' : 'Archive' }}</span>
+                <span>{{ props.goal.is_archived ? $t('Unarchive') : $t('Archive') }}</span>
             </DropdownMenuItem>
             <DropdownMenuItem
                 v-if="props.canDelete"

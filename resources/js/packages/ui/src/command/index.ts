@@ -1,3 +1,4 @@
+import { trans } from 'laravel-vue-i18n';
 import type { Ref } from 'vue';
 import { createContext } from 'reka-ui';
 
@@ -20,7 +21,7 @@ export const [useCommand, provideCommandContext] = createContext<{
             groups: Set<string>;
         };
     };
-}>('Command');
+}>(trans('Command'));
 
 export const [useCommandGroup, provideCommandGroupContext] = createContext<{
     id?: string;

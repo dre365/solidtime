@@ -11,7 +11,7 @@ import { type DefineComponent } from 'vue';
 import { setupPrefetching } from '@/utils/prefetch';
 import { getWhitelabel } from '@/utils/whitelabel';
 import { withTabTimer } from '@/utils/useTabTimerIndicator';
-import { i18nVue } from 'laravel-vue-i18n';
+import { I18n, i18nVue, loadLanguageAsync } from 'laravel-vue-i18n';
 import { normalizeLanguage, setDayjsLanguage } from '@/packages/ui/src/utils/i18n';
 
 interface ExtensionManifest {
@@ -27,6 +27,14 @@ const translations = import.meta.glob<Record<string, string>>('../../lang/*.json
     import: 'default',
 });
 setDayjsLanguage(language);
+const i18nOptions = {
+    lang: language,
+    fallbackLang: 'en',
+    resolve: (lang: string) => translations[`../../lang/${lang}.json`] ?? {},
+};
+// Load the language before the first page module is imported, so strings that pages and their
+// helpers translate at module scope (e.g. option labels) are already translated.
+I18n.getSharedInstance(i18nOptions);
 
 const pinia = createPinia();
 const queryClient = new QueryClient();
@@ -70,67 +78,65 @@ function resolveExtensionDirectory(moduleName: string): string {
     );
 }
 
-createInertiaApp({
-    title: (title) =>
-        withTabTimer(title ? `${title} - ${getWhitelabel().name}` : getWhitelabel().name),
-    resolve: (name) => {
-        // "Module::Page" (both halves present) resolves to that extension's page
-        // directory; everything else is a host page under resources/js/Pages.
-        const [module, ...pageSegments] = name.split('::');
-        const page = pageSegments.join('::');
+loadLanguageAsync(language).finally(() =>
+    createInertiaApp({
+        title: (title) =>
+            withTabTimer(title ? `${title} - ${getWhitelabel().name}` : getWhitelabel().name),
+        resolve: (name) => {
+            // "Module::Page" (both halves present) resolves to that extension's page
+            // directory; everything else is a host page under resources/js/Pages.
+            const [module, ...pageSegments] = name.split('::');
+            const page = pageSegments.join('::');
 
-        if (module && page) {
-            const extensionDirectory = resolveExtensionDirectory(module);
-            const pagePath = `../../extensions/${extensionDirectory}/resources/js/Pages/${page}.vue`;
+            if (module && page) {
+                const extensionDirectory = resolveExtensionDirectory(module);
+                const pagePath = `../../extensions/${extensionDirectory}/resources/js/Pages/${page}.vue`;
 
-            return resolvePageComponent(pagePath, extensionPages);
-        }
+                return resolvePageComponent(pagePath, extensionPages);
+            }
 
-        return resolvePageComponent(
-            `./Pages/${name}.vue`,
-            import.meta.glob<DefineComponent>('./Pages/**/*.vue')
-        );
-    },
-    setup({ el, App, props, plugin }) {
-        const app = createApp({ render: () => h(App, props) });
+            return resolvePageComponent(
+                `./Pages/${name}.vue`,
+                import.meta.glob<DefineComponent>('./Pages/**/*.vue')
+            );
+        },
+        setup({ el, App, props, plugin }) {
+            const app = createApp({ render: () => h(App, props) });
 
-        // currently only one vue app setup hook is supported
-        if (window.vueAppSetupHook) {
-            window.vueAppSetupHook(app);
-        }
-        window.getWeekStartSetting = function () {
-            const page = usePage<{
-                auth: {
-                    user: User;
-                };
-            }>();
-            return page.props.auth.user.week_start ?? 'monday';
-        };
-        window.getTimezoneSetting = function () {
-            const page = usePage<{
-                auth: {
-                    user: User;
-                };
-            }>();
-            return page.props.auth.user.timezone;
-        };
+            // currently only one vue app setup hook is supported
+            if (window.vueAppSetupHook) {
+                window.vueAppSetupHook(app);
+            }
+            window.getWeekStartSetting = function () {
+                const page = usePage<{
+                    auth: {
+                        user: User;
+                    };
+                }>();
+                return page.props.auth.user.week_start ?? 'monday';
+            };
+            window.getTimezoneSetting = function () {
+                const page = usePage<{
+                    auth: {
+                        user: User;
+                    };
+                }>();
+                return page.props.auth.user.timezone;
+            };
 
-        app.use(plugin)
-            .use(pinia)
-            .use(ZiggyVue)
-            .use(VueQueryPlugin, { queryClient })
-            .use(i18nVue, {
-                lang: language,
-                fallbackLang: 'en',
-                resolve: (lang: string) => translations[`../../lang/${lang}.json`] ?? {},
-            })
-            .mount(el);
+            app.use(plugin)
+                .use(pinia)
+                .use(ZiggyVue)
+                .use(VueQueryPlugin, { queryClient })
+                .use(i18nVue, i18nOptions)
+                .mount(el);
 
-        // Setup Inertia prefetching to warm TanStack Query cache
-        setupPrefetching(queryClient);
-    },
+            // Setup Inertia prefetching to warm TanStack Query cache
+            setupPrefetching(queryClient);
+        },
 
-    progress: {
-        color: '#4B5563',
-    },
-});
+        progress: {
+            color: '#4B5563',
+        },
+    })
+);

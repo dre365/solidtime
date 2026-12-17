@@ -138,7 +138,7 @@ const billableRatesLocked = computed(() => !canUseBillableRates());
                         {{ $t('Default Rate') }}
                     </Badge>
                     <Badge v-if="!project?.is_billable"> {{ $t('Non-Billable') }} </Badge>
-                    <Badge>{{ project?.is_public ? 'Public' : 'Private' }}</Badge>
+                    <Badge>{{ project?.is_public ? $t('Public') : $t('Private') }}</Badge>
                 </div>
             </nav>
             <div>

@@ -108,9 +108,9 @@ const closeModal = () => {
 
                     <div class="ms-3">
                         <div class="text-sm text-text-primary font-medium">
-                            {{ session.agent.platform ? session.agent.platform : 'Unknown' }}
+                            {{ session.agent.platform ? session.agent.platform : $t('Unknown') }}
                             -
-                            {{ session.agent.browser ? session.agent.browser : 'Unknown' }}
+                            {{ session.agent.browser ? session.agent.browser : $t('Unknown') }}
                         </div>
 
                         <div>

@@ -197,7 +197,7 @@ async function createTag(name: string) {
                                     : 'text-text-quaternary'
                             " />
                         <span class="text-text-secondary">{{
-                            model.billable === 'false' ? 'Non Billable' : 'Billable'
+                            model.billable === 'false' ? $t('Non Billable') : $t('Billable')
                         }}</span>
                     </SelectValue>
                 </SelectTrigger>
@@ -223,10 +223,10 @@ async function createTag(name: string) {
                             " />
                         <span class="text-text-secondary">{{
                             model.time_entry_type === null
-                                ? 'Type'
+                                ? $t('Type')
                                 : model.time_entry_type === 'break'
-                                  ? 'Breaks'
-                                  : 'Work time'
+                                  ? $t('Breaks')
+                                  : $t('Work time')
                         }}</span>
                     </SelectValue>
                 </SelectTrigger>

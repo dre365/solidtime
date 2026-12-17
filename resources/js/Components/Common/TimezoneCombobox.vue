@@ -59,7 +59,7 @@ function timezoneName(timezone: string) {
                     :id="id"
                     type="button"
                     variant="input"
-                    :aria-label="model ? `Timezone: ${model}` : 'Timezone'"
+                    :aria-label="model ? `Timezone: ${model}` : $t('Timezone')"
                     class="w-full justify-between font-normal">
                     <span v-if="model" class="truncate">{{ model }}</span>
                     <span v-else class="truncate text-muted-foreground">{{

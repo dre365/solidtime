@@ -157,7 +157,7 @@ watch(
                     @click="emit('resumeAfterBreak')">
                     <Play class="w-4 h-4 shrink-0" />
                     <span class="truncate">{{
-                        resumeDescription ? `Resume "${resumeDescription}"` : 'Resume'
+                        resumeDescription ? `Resume "${resumeDescription}"` : $t('Resume')
                     }}</span>
                 </button>
                 <div

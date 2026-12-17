@@ -4,8 +4,8 @@ import { canDeleteOrganizationGoals, canUpdateOrganizationGoals } from '@/utils/
 import { getCurrentMembershipId } from '@/utils/useUser';
 
 export const goalComparisonOptions: { value: GoalComparison; label: string }[] = [
-    { value: 'at_least', label: 'At least' },
-    { value: 'less_than', label: 'Less than' },
+    { value: 'at_least', label: trans('At least') },
+    { value: 'less_than', label: trans('Less than') },
 ];
 
 export const goalPeriodOptions: { value: GoalPeriod; label: string }[] = [
@@ -22,9 +22,9 @@ export const goalPeriodOptions: { value: GoalPeriod; label: string }[] = [
 export type GoalTarget = 'me' | 'other' | 'organization';
 
 export const goalTargetOptions: { value: GoalTarget; label: string }[] = [
-    { value: 'me', label: 'For me' },
-    { value: 'other', label: 'For someone else' },
-    { value: 'organization', label: 'Organization goal' },
+    { value: 'me', label: trans('For me') },
+    { value: 'other', label: trans('For someone else') },
+    { value: 'organization', label: trans('Organization goal') },
 ];
 
 /**

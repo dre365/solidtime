@@ -1,3 +1,4 @@
+import { trans } from 'laravel-vue-i18n';
 import { computed, inject, type ComputedRef, type InjectionKey } from 'vue';
 
 export interface UpgradeCta {
@@ -41,32 +42,32 @@ export type ProfessionalFeature = {
 export const professionalFeatures: ProfessionalFeature[] = [
     {
         key: 'rates',
-        title: 'Billable rates',
-        description: 'Set rates per organization, project or member.',
+        title: trans('Billable rates'),
+        description: trans('Set rates per organization, project or member.'),
     },
     {
         key: 'invoicing',
-        title: 'Invoicing',
-        description: 'Create invoices straight from your tracked time.',
+        title: trans('Invoicing'),
+        description: trans('Create invoices straight from your tracked time.'),
     },
     {
         key: 'estimates',
-        title: 'Time estimates',
-        description: 'Budget hours per project and task and see what is left.',
+        title: trans('Time estimates'),
+        description: trans('Budget hours per project and task and see what is left.'),
     },
     {
         key: 'rounding',
-        title: 'Rounding',
-        description: 'Round time in reports, e.g. to 15 minutes.',
+        title: trans('Rounding'),
+        description: trans('Round time in reports, e.g. to 15 minutes.'),
     },
     {
         key: 'pdf',
-        title: 'PDF reports',
-        description: 'Export clean reports to send to clients.',
+        title: trans('PDF reports'),
+        description: trans('Export clean reports to send to clients.'),
     },
     {
         key: 'shared',
-        title: 'Shareable reports',
-        description: 'Share a live report link, no login needed.',
+        title: trans('Shareable reports'),
+        description: trans('Share a live report link, no login needed.'),
     },
 ];

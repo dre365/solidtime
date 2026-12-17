@@ -220,7 +220,9 @@ const billableProxy = computed({
                         <SelectTrigger :show-chevron="false">
                             <SelectValue class="flex items-center gap-2">
                                 <BillableIcon class="h-4 text-icon-default" />
-                                <span>{{ timeEntry.billable ? 'Billable' : 'Non-Billable' }}</span>
+                                <span>{{
+                                    timeEntry.billable ? $t('Billable') : 'Non-Billable'
+                                }}</span>
                             </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
