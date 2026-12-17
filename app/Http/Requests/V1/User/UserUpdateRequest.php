@@ -78,7 +78,7 @@ class UserUpdateRequest extends BaseFormRequest
             'locale' => [
                 'nullable',
                 'string',
-                Rule::in(array_keys(config('app.available_locales', []))),
+                'in:'.implode(',', array_keys(config('app.available_locales', []))),
             ],
         ];
     }
@@ -115,7 +115,7 @@ class UserUpdateRequest extends BaseFormRequest
         return $this->has('locale');
     }
 
-    public function getLocale(): ?string
+    public function getUserLocale(): ?string
     {
         $locale = $this->input('locale');
 

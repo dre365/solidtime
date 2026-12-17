@@ -127,7 +127,7 @@ class UserController extends Controller
         }
 
         if ($request->hasLocaleKey()) {
-            $user->locale = $request->getLocale();
+            $user->locale = $request->getUserLocale();
         }
 
         if ($request->getSendTimeEntryStillRunningEmail() !== null) {

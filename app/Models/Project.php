@@ -74,6 +74,7 @@ class Project extends Model implements AuditableContract
      */
     protected $attributes = [
         'is_billable' => false,
+        'number' => null,
     ];
 
     /**

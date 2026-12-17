@@ -132,6 +132,7 @@ class User extends Authenticatable implements AuditableContract, FilamentUser, H
     protected $attributes = [
         'week_start' => Weekday::Monday,
         'send_time_entry_still_running_email' => true,
+        'locale' => null,
     ];
 
     public function getAuditOwnerUserId(): ?string
