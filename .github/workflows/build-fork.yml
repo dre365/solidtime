@@ -29,6 +29,8 @@ jobs:
       - name: "Get version"
         id: version
         run: |
+          # Forks do not carry upstream's tags: fetch them to name the image after the release it builds on
+          git fetch --quiet --tags https://github.com/solidtime-io/solidtime.git || true
           tag=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || echo v0.0.0)
           echo "app_version=${tag#v}" >> "$GITHUB_OUTPUT"
           echo "build=$(git rev-parse --short=8 HEAD)" >> "$GITHUB_OUTPUT"
